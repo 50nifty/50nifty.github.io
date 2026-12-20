@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50 Nifty United States</title>
+<meta name="claude:search" content="50 Nifty United States, a red white and blue phone map game. The game names a state in random order and you tap it on the map, then pick its capital from four cities in that state. Glossy buttons, bugle calls, Yankee Doodle and star confetti mark hits, misses and perfect runs, small Northeast states zoom in for tapping, and each dated run is saved with the states you missed. Like a geography quiz or map drill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0b2a6f;--blue:#1d4fd6;--red:#d7263d;--gold:#ffc83d;--card:light-dark(#ffffff,#13234d);--ink:light-dark(#0f1a3a,#f3f6ff);--mute:light-dark(#55607e,#aab6d8);--line:light-dark(#dfe4f2,#24386e);--un:light-dark(#dbe2f1,#2c4380);--hit:light-dark(#1d4fd6,#6aa8ff);--miss:#d7263d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='%23ffffff' fill-opacity='.07'%3E%3Cpath d='M20 8l3 9h9l-7 6 3 9-8-6-8 6 3-9-7-6h9z'/%3E%3Cpath d='M66 52l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z'/%3E%3C/g%3E%3C/svg%3E")}
+h1,h2,h3,.slab{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+.wrap{max-width:760px;margin:auto;padding:0 12px}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:44px;padding:10px 16px;color:inherit;transition:transform .08s,filter .15s}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:active{transform:translateY(2px) scale(.98)}
+.gl{position:relative;overflow:hidden;color:#fff;font-weight:700;text-shadow:0 1px 1px rgba(0,0,0,.35);box-shadow:0 5px 0 rgba(0,0,0,.28),0 8px 18px rgba(0,0,0,.25),inset 0 -3px 0 rgba(0,0,0,.18)}
+.gl::before{content:"";position:absolute;left:6%;right:6%;top:3px;height:46%;border-radius:12px 12px 40% 40%;background:linear-gradient(rgba(255,255,255,.65),rgba(255,255,255,.08));pointer-events:none}
+.gl:active{box-shadow:0 2px 0 rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.25),inset 0 -2px 0 rgba(0,0,0,.18)}
+.gr{background:linear-gradient(#ff5a6b,#d7263d 55%,#a8132a)}.gb{background:linear-gradient(#5d8bff,#1d4fd6 55%,#123596)}
+.gw{background:linear-gradient(#ffffff,#e9eefb 55%,#cfd8f0);color:#0b2a6f;text-shadow:none}
+.gold{background:linear-gradient(#ffe48a,#ffc83d 55%,#e39a00);color:#4a2b00;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.stripes{height:12px;background:repeating-linear-gradient(90deg,var(--red) 0 28px,#fff 28px 56px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home header{color:#fff;padding:22px 0 18px;text-align:center}
+.snd{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 8px 6px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff}
+.snd .sw{width:34px;height:20px;border-radius:999px;background:rgba(255,255,255,.3);position:relative;transition:background .2s}
+.snd .sw i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.4);transition:transform .2s}
+.snd.on{color:#4ade80}.snd.on .sw{background:#22c55e}.snd.on .sw i{transform:translateX(14px)}
+.snd .x{display:none}.snd:not(.on) .x{display:inline}.snd:not(.on) .w{display:none}.snd:not(.on){color:rgba(255,255,255,.7)}
+#home header{position:relative}
+#home .snd{position:absolute;top:12px;right:12px}
+
+.logo{display:inline-block;transform:rotate(-2deg)}
+.logo .t1{font:clamp(20px,5.5vw,28px) "Lilita One",sans-serif;color:var(--gold);letter-spacing:.06em;display:block}
+.logo h1{font-size:clamp(46px,14vw,78px);line-height:.92;text-shadow:0 4px 0 var(--red),0 8px 0 rgba(0,0,0,.25)}
+.logo .t3{display:inline-block;margin-top:10px;background:var(--red);padding:2px 14px;border-radius:999px;font:clamp(18px,5vw,24px) "Lilita One",sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+#home header p{margin:14px 0 0;opacity:.95;text-wrap:balance}
+.bests[hidden]{display:none}.bests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.bests div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:8px}
+.bests b{font:clamp(24px,7vw,32px) "Lilita One",sans-serif;display:block;line-height:1.1}.bests span{font-size:13px;opacity:.9}
+.start{display:grid;gap:12px;margin:18px 0}
+.big{font-size:21px;min-height:62px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.goal{color:#fff;opacity:.85;font-size:14px}
+.panel{background:var(--card);border-radius:22px 22px 0 0;padding:18px 12px 40px;min-height:40vh}
+h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
+:root[data-theme=dark] h2.sec{color:#fff}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) h2.sec{color:#fff}}
+.runs{display:grid;gap:8px}
+.run{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.run>button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;text-align:left;background:none;padding:12px 14px;border-radius:0}
+.run>button:active{transform:none}
+.run small{display:block;color:var(--mute);font-size:13px}
+.sc{text-align:center;font:22px "Lilita One",sans-serif;color:var(--blue)}.sc span{display:block;font:11px Rubik,sans-serif;color:var(--mute)}
+.perfect{color:var(--red)}
+.det{display:none;padding:0 14px 14px;font-size:15px}.run.open .det{display:block}
+.det p{margin:8px 0 2px;color:var(--mute);font-size:13px}
+.det ul{margin:0;padding-left:18px}
+.empty{color:var(--mute)}
+</style>
+<section id="home">
+  <div class="stripes"></div>
+  <header><button id="mute" class="snd on" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sw"><i></i></span></button><div class="wrap">
+    <div class="logo"><span class="t1">THE</span><h1>50 Nifty</h1><span class="t3">United States</span></div>
+    <p class="sub">We call out a state. You find it.<br>Then name the capital. Go for 50 for 50.</p>
+    <div class="bests" id="bests" hidden><div><b id="bMap">0/50</b><span>Your best map</span></div><div><b id="bCap">0/50</b><span>Your best capitals</span></div><div><b id="bRuns">0</b><span>Runs played</span></div></div>
+    <div class="start">
+      <button id="resume" class="gl gold big" hidden>Resume run</button>
+      <button id="go" class="gl gr big">Start a new run</button>
+      
+    </div>
+  </div></header>
+  <div class="panel"><div class="wrap">
+    <h2 class="sec">Your record</h2>
+    <div id="runs" class="runs"></div>
+  </div></div>
+</section>
+
+<style>
+#game{display:none;min-height:100vh;min-height:100dvh}
+#game.on{display:block}
+.gtop{background:linear-gradient(#0e3486,var(--navy));color:#fff;padding:10px 0 12px;position:sticky;top:0;z-index:3;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.gbar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.gbar button{min-height:38px;padding:6px 14px;font-size:14px;border-radius:12px}
+.find{margin:10px 0 0;font:clamp(20px,5.5vw,28px)/1 "Lilita One",sans-serif;color:var(--gold);letter-spacing:.1em}
+#target{font:64px/1.1 "Lilita One",sans-serif;text-shadow:0 4px 0 var(--red);white-space:nowrap;overflow:hidden;padding-bottom:4px}
+.below{margin-top:12px;color:#fff}.below .stats{font-size:16px;margin-top:8px}.below .stats b{font-size:24px}
+#target.bump{animation:bump .4s}
+@keyframes bump{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.08);opacity:1}}
+.stats{display:flex;gap:16px;margin-top:6px;font-size:14px;flex-wrap:wrap;align-items:center}
+.stats b{font:20px "Lilita One",sans-serif;color:var(--gold)}
+#streak{background:var(--red);border-radius:999px;padding:0 10px;font-weight:700}
+#streak:empty{display:none}
+.prog{height:8px;background:rgba(255,255,255,.18);border-radius:8px;margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--red) 0 10px,#fff 10px 20px);width:0;transition:width .3s}
+.mapbox{position:relative;margin-top:12px;background:var(--card);border-radius:20px;padding:6px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.mapbox.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.mapbox.flash::after{content:"";position:absolute;inset:0;background:var(--miss);opacity:0;animation:fl .5s;pointer-events:none}
+.mapbox.glow{animation:glow .5s}
+@keyframes glow{30%{box-shadow:0 0 0 6px var(--gold),0 10px 24px rgba(0,0,0,.3)}}
+@keyframes fl{20%{opacity:.35}}
+#map{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+#map path{fill:var(--un);stroke:var(--card);stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .25s}
+#map path.hit{fill:var(--hit)}#map path.miss{fill:var(--miss)}
+#map path.wrong{fill:var(--miss);stroke:var(--ink);stroke-width:2}
+#map path.show{fill:var(--gold);stroke:var(--ink);stroke-width:2;animation:pulse .6s 3}
+#map path.pop{transform-box:fill-box;transform-origin:center;animation:pop .45s}
+@keyframes pop{35%{transform:scale(1.35)}}
+@keyframes pulse{50%{opacity:.35}}
+.mapin{position:relative}
+#zoomx{position:absolute;top:10px;right:10px;min-height:38px;padding:6px 14px;font-size:14px;display:none}
+#zoomx.on{display:block}
+#map .ring{fill:none;stroke:var(--gold);stroke-width:4;vector-effect:non-scaling-stroke;pointer-events:none;animation:ring 1s ease-out 3}
+@keyframes ring{0%{opacity:1;stroke-width:5}100%{opacity:.15;stroke-width:2}}
+#msg{min-height:30px;margin:8px 2px 0;font-size:17px;color:#fff}
+#msg b{font-weight:700;color:var(--gold)}
+.cap{margin-top:8px;display:none;background:var(--card);border-radius:20px;padding:14px}.cap.on{display:block;animation:bump .35s}
+.cap h3{margin:0 0 10px;font-size:21px;color:var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{font-size:17px;min-height:58px}
+.opts button{transition:opacity .25s,transform .1s}
+.opts.done button{opacity:.28;filter:saturate(.4)}
+.opts.done button.right{opacity:1;filter:none;background:linear-gradient(#2fbf62,#0e7a34 55%,#075424);color:#fff;font-size:20px;z-index:1;animation:capflash .9s ease-out;box-shadow:0 0 0 4px #fff,0 0 0 8px #0e7a34,0 8px 22px rgba(14,122,52,.6)}
+@keyframes capflash{0%{transform:scale(1)}18%{transform:scale(1.14)}32%{transform:scale(1.04);filter:brightness(1.6)}48%{transform:scale(1.1);filter:brightness(1)}100%{transform:scale(1.06)}}
+.opts.done button.wrong{opacity:.85;filter:none}
+.cap.good{animation:capbg .9s}@keyframes capbg{20%{box-shadow:0 0 0 6px #2fbf62,0 0 40px #2fbf62}}
+.opts button.wrong{background:linear-gradient(#ff5a6b,#d7263d 55%,#a8132a);color:#fff}
+#next{width:100%;margin:12px 0 30px;display:none}#next.on{display:block}
+</style>
+<section id="game">
+  <div class="gtop"><div class="wrap">
+    <div class="gbar"><button id="quit" class="gl gw">Quit</button><span id="count">1 of 50</span><button id="mute2" class="snd on" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sw"><i></i></span></button></div>
+    <div class="find">FIND</div>
+    <div id="target">Texas</div>
+  </div></div>
+  <div class="wrap">
+    <div class="mapbox" id="mapbox">
+      <div class="mapin"><svg id="map" viewBox="0 0 960 600" role="img" aria-label="US map, tap the named state"></svg></div>
+      <button id="zoomx" class="gl gb">Full map</button>
+    </div>
+    <div class="below"><div class="prog"><i id="prog"></i></div><div class="stats"><span>Map <b id="sMap">0</b></span><span>Capitals <b id="sCap">0</b></span><span id="streak"></span></div></div>
+    <div id="msg"></div>
+    <div class="cap" id="cap"><h3 id="capq">Capital?</h3><div class="opts" id="opts"></div></div>
+    <button id="next" class="gl gr big">Next state</button>
+  </div>
+</section>
+
+<style>
+#end{display:none;padding-bottom:40px}#end.on{display:block}
+.endh{color:#fff;padding:24px 0 18px;text-align:center}
+.endh h2{font-size:clamp(36px,10vw,56px);text-shadow:0 4px 0 var(--red)}
+.endh .nums{display:flex;justify-content:center;gap:16px;margin-top:16px}
+.endh .nums div{background:var(--card);color:var(--ink);border-radius:18px;padding:10px 18px;min-width:130px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.endh .nums b{font:clamp(48px,14vw,68px)/1 "Lilita One",sans-serif;display:block;color:var(--blue)}
+.endh .nums div+div b{color:var(--red)}
+.endh p{margin:14px 0 0;opacity:.95}
+.endb{display:grid;gap:12px;margin-top:14px}
+.box{background:var(--card);border-radius:18px;padding:14px 16px}
+.box ul{margin:0;padding-left:18px}.box p{margin:8px 0 2px;color:var(--mute);font-size:13px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:8;padding:16px}
+.modal.on{display:grid}.modal>div{background:var(--card);border-radius:20px;padding:18px;max-width:340px}
+.modal .opts{grid-template-columns:1fr 1fr}
+</style>
+<section id="end">
+  <div class="stripes"></div>
+  <div class="endh"><div class="wrap">
+    <h2 id="endTitle">Run complete</h2>
+    <div class="nums"><div><b id="eMap">0</b>Map /50</div><div><b id="eCap">0</b>Capitals /50</div></div>
+    <p id="endNote"></p>
+  </div></div>
+  <div class="wrap">
+    <div class="endb" id="endDetail"></div>
+    <div class="endb"><button id="again" class="gl gr big">Play again</button><button id="home2" class="gl gw">Back to record</button></div>
+  </div>
+</section>
+<canvas id="fx"></canvas>
+<div class="modal" id="modal"><div><p style="margin-top:0">Quit this run? It won't be saved to your record.</p><div class="opts"><button id="mNo" class="gl gw">Keep playing</button><button id="mYes" class="gl gr">Quit</button></div></div></div>
+
+<script>
+{
+const ST=`AL|Alabama|Montgomery|Birmingham;Huntsville;Mobile
+AK|Alaska|Juneau|Anchorage;Fairbanks;Sitka
+AZ|Arizona|Phoenix|Tucson;Mesa;Flagstaff
+AR|Arkansas|Little Rock|Fayetteville;Fort Smith;Bentonville
+CA|California|Sacramento|Los Angeles;San Francisco;San Diego
+CO|Colorado|Denver|Colorado Springs;Boulder;Fort Collins
+CT|Connecticut|Hartford|New Haven;Bridgeport;Stamford
+DE|Delaware|Dover|Wilmington;Newark;Rehoboth Beach
+FL|Florida|Tallahassee|Miami;Orlando;Jacksonville
+GA|Georgia|Atlanta|Savannah;Augusta;Macon
+HI|Hawaii|Honolulu|Hilo;Kailua;Lahaina
+ID|Idaho|Boise|Coeur d'Alene;Idaho Falls;Pocatello
+IL|Illinois|Springfield|Chicago;Peoria;Rockford
+IN|Indiana|Indianapolis|Fort Wayne;Gary;South Bend
+IA|Iowa|Des Moines|Cedar Rapids;Davenport;Sioux City
+KS|Kansas|Topeka|Wichita;Kansas City;Lawrence
+KY|Kentucky|Frankfort|Louisville;Lexington;Bowling Green
+LA|Louisiana|Baton Rouge|New Orleans;Shreveport;Lafayette
+ME|Maine|Augusta|Portland;Bangor;Lewiston
+MD|Maryland|Annapolis|Baltimore;Frederick;Ocean City
+MA|Massachusetts|Boston|Worcester;Springfield;Cambridge
+MI|Michigan|Lansing|Detroit;Grand Rapids;Ann Arbor
+MN|Minnesota|Saint Paul|Minneapolis;Duluth;Rochester
+MS|Mississippi|Jackson|Biloxi;Gulfport;Tupelo
+MO|Missouri|Jefferson City|Kansas City;St. Louis;Springfield
+MT|Montana|Helena|Billings;Missoula;Bozeman
+NE|Nebraska|Lincoln|Omaha;Grand Island;Kearney
+NV|Nevada|Carson City|Las Vegas;Reno;Henderson
+NH|New Hampshire|Concord|Manchester;Nashua;Portsmouth
+NJ|New Jersey|Trenton|Newark;Jersey City;Atlantic City
+NM|New Mexico|Santa Fe|Albuquerque;Las Cruces;Roswell
+NY|New York|Albany|New York City;Buffalo;Rochester
+NC|North Carolina|Raleigh|Charlotte;Greensboro;Asheville
+ND|North Dakota|Bismarck|Fargo;Grand Forks;Minot
+OH|Ohio|Columbus|Cleveland;Cincinnati;Toledo
+OK|Oklahoma|Oklahoma City|Tulsa;Norman;Lawton
+OR|Oregon|Salem|Portland;Eugene;Bend
+PA|Pennsylvania|Harrisburg|Philadelphia;Pittsburgh;Allentown
+RI|Rhode Island|Providence|Warwick;Newport;Cranston
+SC|South Carolina|Columbia|Charleston;Greenville;Myrtle Beach
+SD|South Dakota|Pierre|Sioux Falls;Rapid City;Aberdeen
+TN|Tennessee|Nashville|Memphis;Knoxville;Chattanooga
+TX|Texas|Austin|Houston;Dallas;San Antonio
+UT|Utah|Salt Lake City|Provo;Ogden;St. George
+VT|Vermont|Montpelier|Burlington;Rutland;Stowe
+VA|Virginia|Richmond|Virginia Beach;Norfolk;Arlington
+WA|Washington|Olympia|Seattle;Spokane;Tacoma
+WV|West Virginia|Charleston|Huntington;Morgantown;Wheeling
+WI|Wisconsin|Madison|Milwaukee;Green Bay;Kenosha
+WY|Wyoming|Cheyenne|Casper;Laramie;Jackson`;
+const S={},ORDER=[];
+for(const l of ST.split('\n')){const[a,name,cap,c]=l.split('|');S[a]={name,cap,others:c.split(';')};ORDER.push(a)}
+const SMALL=['VT','NH','MA','RI','CT','NJ','DE','MD'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const store=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let runs=load('states50.runs.v1',[]),muted=load('states50.mute',false),MAP=null,G=load('states50.cur',null);
+
+// ---- sound ----
+let ac=null;
+function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});return ac}
+function tone(f,t0,dur,type='sine',vol=.25,slide){const c=ctx();if(!c||muted)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.05)}
+const semis=(f,n)=>f*2**(n/12);
+function brass(f,t0,dur,vol=.18){const c=ctx();if(!c||muted)return;const t=c.currentTime+t0,o=c.createOscillator(),o2=c.createOscillator(),lp=c.createBiquadFilter(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();
+  o.type='sawtooth';o2.type='square';o.frequency.value=f;o2.frequency.value=f*1.003;lfo.frequency.value=5.5;lg.gain.value=f*.006;lfo.connect(lg);lg.connect(o.frequency);lg.connect(o2.frequency);
+  lp.type='lowpass';lp.Q.value=2;lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(f*6,t+.05);lp.frequency.linearRampToValueAtTime(f*3.5,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.03);g.gain.setValueAtTime(vol*.85,t+Math.max(.04,dur-.06));g.gain.linearRampToValueAtTime(0,t+dur);
+  o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(c.destination);for(const x of[o,o2,lfo]){x.start(t);x.stop(t+dur+.05)}}
+let nb=null;function noise(t0,dur,vol=.25,hp=1800){const c=ctx();if(!c||muted)return;if(!nb){nb=c.createBuffer(1,c.sampleRate,c.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime+t0;s.buffer=nb;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(c.destination);s.start(t,Math.random()*.5);s.stop(t+dur+.02)}
+const snare=(t,v=.22)=>{noise(t,.12,v);tone(190,t,.08,'triangle',v*.6,120)};
+const roll=(t,len)=>{for(let x=0;x<len;x+=.045)noise(t+x,.05,.06+.12*(x/len))};
+const N={G3:196,A3:220,B3:247,C4:262,D4:294,E4:330,Fs4:370,G4:392,A4:440,B4:494,C5:523,D5:587,E5:659,G5:784};
+function seq(notes,step,fn){let t=0;for(const[n,b]of notes){if(n)fn(N[n],t,b*step);t+=b*step}return t}
+const SND={
+  start(){seq([['G4',1],['C5',1],['E5',1],['G5',3]],.11,(f,t,d)=>brass(f,t,d*.92));snare(0,.15);snare(.33,.2)},
+  hit(streak){const k=Math.min(Math.floor(streak/5),6)*2,b=semis(784,k);tone(b,0,.5,'sine',.25);tone(b*2.01,0,.3,'sine',.08);tone(semis(b,4),.08,.55,'sine',.22);tone(semis(b,7),.16,.6,'triangle',.16);snare(0,.12)},
+  miss(){[['D4',.18],['Cs',.18],['C4',.18]].forEach(([n,d],i)=>brass(n==='Cs'?277:N[n],i*.2,d,.16));brass(247,.6,.7,.17);try{navigator.vibrate&&navigator.vibrate([90,40,90])}catch(e){}},
+  capOk(){tone(1047,0,.12,'square',.07);tone(1568,.08,.35,'square',.07);tone(1568,.08,.4,'sine',.15)},
+  capNo(){brass(147,0,.32,.16);brass(139,0,.32,.1)},
+  streak(){roll(0,.36);seq([['G4',1],['C5',1],['E5',1],['G5',2],['E5',1],['G5',4]],.085,(f,t,d)=>brass(f,t+.36,d*.9,.17));snare(.36+.085*6,.25)},
+  zoom(){tone(500,0,.14,'sine',.12,1000)},
+  fanfare(perfect){
+    const yd=[['G4',1],['G4',1],['A4',1],['B4',1],['G4',1],['B4',1],['A4',2],['G4',1],['G4',1],['A4',1],['B4',1],['G4',2],['Fs4',2]];
+    const yd2=[['G4',1],['G4',1],['A4',1],['B4',1],['C5',1],['B4',1],['A4',1],['G4',1],['Fs4',1],['D4',1],['E4',1],['Fs4',1],['G4',2],['G4',2]];
+    const st=.16;let t=seq(yd,st,(f,t,d)=>{brass(f,t,d*.9,.15);tone(f*2,t,d*.8,'triangle',.05)});
+    for(let x=0;x<t;x+=st*2)snare(x,.12);
+    if(perfect){const t2=seq(yd2,st,(f,tt,d)=>{brass(f,t+tt,d*.9,.15);tone(f*2,t+tt,d*.8,'triangle',.05)});for(let x=0;x<t2;x+=st*2)snare(t+x,.12);roll(t+t2,.6);brass(392,t+t2+.6,.9,.15);brass(494,t+t2+.6,.9,.12);brass(587,t+t2+.6,.9,.12)}
+  }
+};
+function setMute(m){muted=m;store('states50.mute',m);for(const b of [$('mute'),$('mute2')]){b.classList.toggle('on',!m);b.setAttribute('aria-pressed',String(!m))}}
+$('mute').onclick=()=>{setMute(!muted);if(!muted)SND.capOk()};$('mute2').onclick=()=>{setMute(!muted);if(!muted)SND.capOk()};
+
+// ---- confetti ----
+function confetti(n=140){const cv=$('fx'),c=cv.getContext('2d');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#d7263d','#ffffff','#1d4fd6','#ffc83d','#d7263d'];const ps=Array.from({length:n},()=>({x:innerWidth/2+(Math.random()-.5)*80,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*8+4,c:cols[Math.random()*5|0],a:Math.random()*6}));
+  let f=0;(function step(){c.clearRect(0,0,cv.width,cv.height);for(const p of ps){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.c;if(p.r>8){c.beginPath();for(let k=0;k<10;k++){const R=k%2?p.r*.45:p.r;c.lineTo(R*Math.cos(k*Math.PI/5-Math.PI/2),R*Math.sin(k*Math.PI/5-Math.PI/2))}c.fill()}else c.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);c.restore()}if(++f<150)requestAnimationFrame(step);else c.clearRect(0,0,cv.width,cv.height)})()}
+
+// ---- home ----
+function fmtDate(t){const d=new Date(t);return d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})+', '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}
+const fmtTime=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function missList(r){
+  const m=r.missMap.map(x=>`<li>${esc(S[x.a].name)} <span class="empty">(tapped ${esc(S[x.t]?.name||'?')})</span></li>`).join('');
+  const c=r.missCap.map(x=>`<li>${esc(S[x.a].name)}: it's ${esc(S[x.a].cap)} <span class="empty">(picked ${esc(x.p)})</span></li>`).join('');
+  return (m?`<p>Missed on the map</p><ul>${m}</ul>`:'<p class="perfect">Perfect map</p>')+(c?`<p>Missed capitals</p><ul>${c}</ul>`:(r.missMap.length<50?'<p class="perfect">Every capital right</p>':''));
+}
+function home(){
+  for(const s of ['game','end'])$(s).classList.remove('on');$('home').style.display='block';scrollTo(0,0);
+  const bm=Math.max(0,...runs.map(r=>r.map)),bc=Math.max(0,...runs.map(r=>r.cap));
+  $('bMap').textContent=bm+'/50';$('bCap').textContent=bc+'/50';$('bRuns').textContent=runs.length;$('bests').hidden=!runs.length;
+  const cur=load('states50.cur',null);$('resume').hidden=!cur;if(cur)$('resume').textContent=`Resume run (${cur.i} of 50 done)`;
+  const best=runs.reduce((b,r,i)=>b<0||r.map+r.cap>runs[b].map+runs[b].cap?i:b,-1);
+  $('runs').innerHTML=runs.length?runs.map((r,i)=>({r,i})).reverse().map(({r,i})=>`<div class="run"><button data-i="${i}"><span>${fmtDate(r.t)}${i===best?' · <b class="perfect">Best</b>':''}<small>${fmtTime(r.sec)}${r.map===50?' · Perfect map':''}</small></span><span class="sc ${r.map===50?'perfect':''}">${r.map}<span>map</span></span><span class="sc ${r.cap===50?'perfect':''}">${r.cap}<span>capitals</span></span></button><div class="det">${missList(r)}</div></div>`).join(''):'<p class="empty">No runs yet. Your first one shows up here with the date and every state you missed.</p>';
+}
+$('runs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.parentElement.classList.toggle('open')});
+
+// ---- map ----
+let zoomed=false,vb=[0,0,960,600],anim=null;
+function setVB(to){cancelAnimationFrame(anim);const from=vb.slice(),t0=performance.now(),d=matchMedia('(prefers-reduced-motion:reduce)').matches?1:280;
+  (function f(t){const k=Math.min(1,(t-t0)/d),e=1-(1-k)**3;vb=from.map((v,i)=>v+(to[i]-v)*e);$('map').setAttribute('viewBox',vb.join(' '));if(k<1)anim=requestAnimationFrame(f)})(t0)}
+function zoom(on,p){if(on&&p){const W=150,H=W*600/960;setVB(clampVB([p.x-W/2,p.y-H/2,W,H]))}else if(!on)setVB([0,0,960,600]);markZoom(on)}
+function markZoom(on){zoomed=on;$('zoomx').classList.toggle('on',on)}
+function clampVB(v){let[x,y,w,h]=v;w=Math.min(960,Math.max(960/9,w));h=w*600/960;x=Math.min(Math.max(x,0),960-w);y=Math.min(Math.max(y,0),600-h);return[x,y,w,h]}
+function setNow(v){cancelAnimationFrame(anim);vb=clampVB(v);$('map').setAttribute('viewBox',vb.join(' '));markZoom(vb[2]<955)}
+$('zoomx').onclick=e=>{e.stopPropagation();zoom(false)};$('zoomx').addEventListener('pointerdown',e=>e.stopPropagation());
+function drawMap(){$('map').innerHTML=ORDER.map(a=>`<path data-a="${a}" d="${MAP[a].d}"/>`).join('')}
+const P=a=>$('map').querySelector(`path[data-a="${a}"]`);
+function paintMap(){for(const a of ORDER){const p=P(a);p.setAttribute('class',G.res[a]===1?'hit':G.res[a]===0?'miss':'')}}
+function svgPt(e){const s=$('map'),pt=s.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(s.getScreenCTM().inverse())}
+
+// ---- game ----
+let busy=false;
+const saveCur=()=>store('states50.cur',G);
+function newRun(){SND.start();G={order:shuffle(ORDER),i:0,res:{},capRes:{},missMap:[],missCap:[],streak:0,map:0,cap:0,sec:0,phase:'tap'};saveCur();play()}
+let clock=null;
+function play(){
+  $('home').style.display='none';$('end').classList.remove('on');$('game').classList.add('on');scrollTo(0,0);
+  drawMap();paintMap();zoom(false);clearInterval(clock);clock=setInterval(()=>{if(!document.hidden){G.sec++;if(G.sec%5===0)saveCur()}},1000);
+  showTurn();
+}
+function fitTarget(){const t=$('target');let f=Math.min(110,innerWidth*.2);t.style.fontSize=f+'px';while(t.scrollWidth>t.clientWidth&&f>28){f-=2;t.style.fontSize=f+'px'}}
+addEventListener('resize',()=>{if($('game').classList.contains('on'))fitTarget()});
+function showTurn(){
+  if(G.i>=50)return finish();
+  const a=G.order[G.i];busy=false;
+  $('target').textContent=S[a].name;fitTarget();$('target').classList.remove('bump');void $('target').offsetWidth;$('target').classList.add('bump');
+  $('count').textContent=`${G.i+1} of 50`;$('sMap').textContent=G.map;$('sCap').textContent=G.cap;
+  $('streak').textContent=G.streak>=3?`${G.streak} in a row`:'';$('prog').style.width=(G.i/50*100)+'%';
+  $('msg').innerHTML='';$('cap').classList.remove('on');$('next').classList.remove('on');
+  if(G.phase==='cap')askCap(a);
+}
+{const svg=$('map'),ptrs=new Map();let st=null,moved=false,pinched=false;
+  const R=()=>svg.getBoundingClientRect();
+  const mid=()=>{const v=[...ptrs.values()];return{x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2,d:Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)}};
+  svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptrs.size===1){moved=false;pinched=false;st={x:e.clientX,y:e.clientY,vb:vb.slice()}}
+    else if(ptrs.size===2){pinched=true;const m=mid();st={m,vb:vb.slice()}}});
+  svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});const r=R();
+    if(ptrs.size===2&&st.m){const m=mid(),w=st.vb[2]*st.m.d/Math.max(m.d,1),h=w*600/960;
+      const sx=st.vb[0]+(st.m.x-r.left)/r.width*st.vb[2],sy=st.vb[1]+(st.m.y-r.top)/r.height*st.vb[3];
+      setNow([sx-(m.x-r.left)/r.width*w,sy-(m.y-r.top)/r.height*h,w,h])}
+    else if(ptrs.size===1&&st&&!pinched){const dx=e.clientX-st.x,dy=e.clientY-st.y;if(Math.hypot(dx,dy)>8)moved=true;
+      if(moved&&st.vb[2]<955)setNow([st.vb[0]-dx/r.width*st.vb[2],st.vb[1]-dy/r.height*st.vb[3],st.vb[2],st.vb[3]])}});
+  const up=e=>{if(!ptrs.has(e.pointerId))return;const single=ptrs.size===1;ptrs.delete(e.pointerId);
+    if(single&&!moved&&!pinched&&e.type==='pointerup'){const el=document.elementFromPoint(e.clientX,e.clientY);const t=el?.closest?.('#map path')?.dataset.a;
+      if(t&&!busy&&G?.phase==='tap')answerTap(t)}
+    if(ptrs.size===1){const v=[...ptrs.values()][0];st={x:v.x,y:v.y,vb:vb.slice()};moved=true}};
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+  svg.addEventListener('wheel',e=>{e.preventDefault();const r=R(),k=e.deltaY>0?1.2:1/1.2,w=vb[2]*k,h=w*600/960;
+    const sx=vb[0]+(e.clientX-r.left)/r.width*vb[2],sy=vb[1]+(e.clientY-r.top)/r.height*vb[3];
+    setNow([sx-(e.clientX-r.left)/r.width*w,sy-(e.clientY-r.top)/r.height*h,w,h])},{passive:false});
+  svg.addEventListener('dblclick',e=>e.preventDefault());}
+function answerTap(t){
+  busy=true;const a=G.order[G.i];
+  if(zoomed)setTimeout(()=>zoom(false),650);
+  if(t===a){
+    G.res[a]=1;G.map++;G.streak++;const p=P(a);paintMap();p.parentNode.appendChild(p);p.classList.add('pop');
+    SND.hit(G.streak);{const mb=$('mapbox');mb.classList.remove('glow');void mb.offsetWidth;mb.classList.add('glow')}if(G.streak>0&&G.streak%5===0){setTimeout(()=>SND.streak(),280);if(G.streak%10===0)confetti(70)}
+    $('msg').innerHTML=`<b>${['Got it.','Nailed it.','Bingo.','Yes sir.','Right on.'][Math.random()*5|0]}</b>${G.streak>=3?` ${G.streak} in a row.`:''}`;
+    $('sMap').textContent=G.map;$('streak').textContent=G.streak>=3?`${G.streak} in a row`:'';
+    G.phase='cap';saveCur();setTimeout(()=>{askCap(a)},350);
+  }else{
+    G.res[a]=0;G.streak=0;G.missMap.push({a,t});G.capRes[a]=0;G.missCap.push({a,p:'(map missed)'});
+    SND.miss();const mb=$('mapbox');mb.classList.remove('shake','flash');void mb.offsetWidth;mb.classList.add('shake','flash');
+    const wp=P(t),tp=P(a);wp.setAttribute('class','wrong');tp.parentNode.appendChild(tp);tp.setAttribute('class','show');{const c=MAP[a].c,b=MAP[a].bb;if(b[2]<45||b[3]<45){const r=document.createElementNS('http://www.w3.org/2000/svg','circle');r.setAttribute('class','ring');r.setAttribute('cx',c[0]);r.setAttribute('cy',c[1]);r.setAttribute('r',Math.max(b[2],b[3])/2+14);$('map').appendChild(r)}}
+    
+    $('msg').innerHTML=`<b>That's ${esc(S[t].name)}.</b> ${esc(S[a].name)} is the one flashing gold. Its capital is ${esc(S[a].cap)}.`;
+    $('streak').textContent='';G.i++;G.phase='tap';saveCur();
+    $('next').textContent=G.i>=50?'See your score':'Next state';$('next').classList.add('on');
+  }
+}
+function askCap(a){
+  G.phase='cap';const opts=shuffle([S[a].cap,...S[a].others]);
+  $('capq').textContent=`Bonus: what's the capital of ${S[a].name}?`;
+  $('opts').classList.remove('done');$('cap').classList.remove('good');$('opts').innerHTML=opts.map(o=>`<button class="gl gw" data-v="${esc(o)}">${esc(o)}</button>`).join('');$('cap').classList.add('on');
+  $('cap').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+$('opts').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||G.phase!=='cap')return;const a=G.order[G.i],v=b.dataset.v,ok=v===S[a].cap;
+  for(const x of $('opts').children){if(x.dataset.v===S[a].cap)x.classList.add('right');else if(x===b)x.classList.add('wrong')}$('opts').classList.add('done');if(ok){const c=$('cap');c.classList.remove('good');void c.offsetWidth;c.classList.add('good')}
+  if(ok){G.cap++;G.capRes[a]=1;SND.capOk();$('msg').innerHTML='<b>Capital right.</b> +1'}
+  else{G.capRes[a]=0;G.missCap.push({a,p:v});SND.capNo();$('msg').innerHTML=`<b>Not quite.</b> It's ${esc(S[a].cap)}.`}
+  $('sCap').textContent=G.cap;G.phase='tap';G.i++;saveCur();
+  $('next').textContent=G.i>=50?'See your score':'Next state';$('next').classList.add('on');$('next').scrollIntoView({block:'nearest',behavior:'smooth'});
+});
+$('next').onclick=()=>{$('map').querySelectorAll('.ring').forEach(x=>x.remove());paintMap();zoom(false);showTurn();scrollTo({top:0,behavior:'smooth'})};
+$('quit').onclick=()=>$('modal').classList.add('on');
+$('mNo').onclick=()=>$('modal').classList.remove('on');
+$('mYes').onclick=()=>{$('modal').classList.remove('on');clearInterval(clock);store('states50.cur',null);G=null;home()};
+
+function finish(){
+  clearInterval(clock);
+  const missCap=G.missCap.filter(x=>x.p!=='(map missed)');
+  const r={t:Date.now(),map:G.map,cap:G.cap,sec:G.sec,missMap:G.missMap,missCap};
+  const prevBest=Math.max(0,...runs.map(x=>x.map)),prevCap=Math.max(0,...runs.map(x=>x.cap));
+  runs.push(r);store('states50.runs.v1',runs);store('states50.cur',null);
+  $('game').classList.remove('on');$('end').classList.add('on');scrollTo(0,0);
+  $('eMap').textContent=r.map;$('eCap').textContent=r.cap;
+  const perfect=r.map===50;
+  $('endTitle').textContent=perfect&&r.cap===50?'All 50, all capitals!':perfect?'Perfect map!':r.map>=45?'So close!':'Run complete';
+  $('endNote').textContent=(runs.length>1&&(r.map>prevBest||r.cap>prevCap)?'New personal best. ':'')+`Time ${fmtTime(r.sec)}`;
+  $('endDetail').innerHTML=`<div class="box">${missList(r)}</div>`;
+  SND.fanfare(perfect);if(perfect)confetti(220);else if(r.map>=45)confetti(90);
+  G=null;
+}
+$('again').onclick=()=>{ctx();newRun()};$('home2').onclick=home;
+$('go').onclick=()=>{ctx();newRun()};
+$('resume').onclick=()=>{ctx();G=load('states50.cur',null);if(G)play()};
+document.addEventListener('visibilitychange',()=>{if(G)saveCur()});
+
+setMute(muted);home();
+$('go').disabled=true;$('go').textContent='Loading map…';
+fetch('map.json').then(r=>r.json()).then(m=>{MAP=m;$('go').disabled=false;$('go').textContent='Start a new run'}).catch(()=>{$('go').textContent="Map didn't load. Reopen the page."});
+}
+</script>
+</body>
+</html>
