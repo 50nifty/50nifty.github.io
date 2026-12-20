@@ -84,7 +84,7 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
   <header><button id="mute" class="snd on" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sw"><i></i></span></button><div class="wrap">
     <div class="logo"><span class="t1">THE</span><h1>50 Nifty</h1><span class="t3">United States</span></div>
     <p class="sub">We call out a state. You find it.<br>Then name the capital. Go for 50 for 50.</p>
-    <div class="bests" id="bests" hidden><div><b id="bMap">0/50</b><span>Your best map</span></div><div><b id="bCap">0/50</b><span>Your best capitals</span></div><div><b id="bRuns">0</b><span>Runs played</span></div></div>
+    <div class="bests" id="bests" hidden><div><b id="bMap">0/50</b><span>Your best states</span></div><div><b id="bCap">0/50</b><span>Your best capitals</span></div><div><b id="bRuns">0</b><span>Runs played</span></div></div>
     <div class="start">
       <button id="resume" class="gl gold big" hidden>Resume run</button>
       <button id="go" class="gl gr big">Start a new run</button>
@@ -215,7 +215,7 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
   <div class="stripes"></div>
   <div class="endh"><div class="wrap">
     <h2 id="endTitle">Run complete</h2>
-    <div class="nums"><div><b id="eMap">0</b>Map /50</div><div><b id="eCap">0</b>Capitals /50</div></div>
+    <div class="nums"><div><b id="eMap">0</b>States /50</div><div><b id="eCap">0</b>Capitals /50</div></div>
     <p id="endNote"></p>
   </div></div>
   <div class="wrap">
@@ -335,7 +335,7 @@ const fmtTime=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function missList(r){
   const m=r.missMap.map(x=>`<li>${esc(S[x.a].name)} <span class="empty">(tapped ${esc(S[x.t]?.name||'?')})</span></li>`).join('');
   const c=r.missCap.map(x=>`<li>${esc(S[x.a].name)}: it's ${esc(S[x.a].cap)} <span class="empty">(picked ${esc(x.p)})</span></li>`).join('');
-  return (m?`<p>Missed on the map</p><ul>${m}</ul>`:'<p class="perfect">Perfect map</p>')+(c?`<p>Missed capitals</p><ul>${c}</ul>`:(r.missMap.length<50?'<p class="perfect">Every capital right</p>':''));
+  return (m?`<p>States missed</p><ul>${m}</ul>`:'<p class="perfect">All 50 states</p>')+(c?`<p>Missed capitals</p><ul>${c}</ul>`:(r.missMap.length<50?'<p class="perfect">Every capital right</p>':''));
 }
 function home(){
   for(const s of ['game','end'])$(s).classList.remove('on');$('home').style.display='block';scrollTo(0,0);
@@ -343,7 +343,7 @@ function home(){
   $('bMap').textContent=bm+'/50';$('bCap').textContent=bc+'/50';$('bRuns').textContent=runs.length;$('bests').hidden=!runs.length;
   const cur=load('states50.cur',null);$('resume').hidden=!cur;if(cur)$('resume').textContent=`Resume run (${cur.i} of 50 done)`;
   const best=runs.reduce((b,r,i)=>b<0||r.map+r.cap>runs[b].map+runs[b].cap?i:b,-1);
-  $('runs').innerHTML=runs.length?runs.map((r,i)=>({r,i})).reverse().map(({r,i})=>`<div class="run"><button data-i="${i}"><span>${fmtDate(r.t)}${i===best?' · <b class="perfect">Best</b>':''}<small>${fmtTime(r.sec)}${r.map===50?' · Perfect map':''}</small></span><span class="sc ${r.map===50?'perfect':''}">${r.map}<span>map</span></span><span class="sc ${r.cap===50?'perfect':''}">${r.cap}<span>capitals</span></span></button><div class="det">${missList(r)}</div></div>`).join(''):'<p class="empty">No runs yet. Your first one shows up here with the date and every state you missed.</p>';
+  $('runs').innerHTML=runs.length?runs.map((r,i)=>({r,i})).reverse().map(({r,i})=>`<div class="run"><button data-i="${i}"><span>${fmtDate(r.t)}${i===best?' · <b class="perfect">Best</b>':''}<small>${fmtTime(r.sec)}${r.map===50?' · All 50 states':''}</small></span><span class="sc ${r.map===50?'perfect':''}">${r.map}<span>states</span></span><span class="sc ${r.cap===50?'perfect':''}">${r.cap}<span>capitals</span></span></button><div class="det">${missList(r)}</div></div>`).join(''):'<p class="empty">No runs yet. Your first one shows up here with the date and every state you missed.</p>';
 }
 $('runs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.parentElement.classList.toggle('open')});
 
@@ -457,7 +457,7 @@ function finish(){
   $('game').classList.remove('on');$('end').classList.add('on');scrollTo(0,0);
   $('eMap').textContent=r.map;$('eCap').textContent=r.cap;
   const perfect=r.map===50;
-  $('endTitle').textContent=perfect&&r.cap===50?'All 50, all capitals!':perfect?'Perfect map!':r.map>=45?'So close!':'Run complete';
+  $('endTitle').textContent=perfect&&r.cap===50?'All 50, all capitals!':perfect?'All 50 states!':r.map>=45?'So close!':'Run complete';
   $('endNote').textContent=(runs.length>1&&(r.map>prevBest||r.cap>prevCap)?'New personal best. ':'')+`Time ${fmtTime(r.sec)}`;
   $('endDetail').innerHTML=`<div class="box">${missList(r)}</div>`;
   SND.fanfare(perfect);$('save2').hidden=standalone;if(perfect)confetti(220);else if(r.map>=45)confetti(90);
