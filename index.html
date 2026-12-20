@@ -107,9 +107,20 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
 .find{margin:10px 0 0;font:clamp(20px,5.5vw,28px)/1 "Lilita One",sans-serif;color:var(--gold);letter-spacing:.1em}
 #target{font:64px/1.1 "Lilita One",sans-serif;text-shadow:0 4px 0 var(--red);white-space:nowrap;overflow:hidden;padding-bottom:4px}
 .quit{background:none;color:rgba(255,255,255,.75);text-decoration:underline;text-underline-offset:3px;font-size:15px;min-height:40px;padding:6px 2px;box-shadow:none}
-.prow{display:flex;align-items:center;gap:12px}.prow .prog{flex:1;margin:0;height:12px;border-radius:12px;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
-.cnt{display:flex;align-items:baseline;gap:5px;flex:none}.cnt b{font:34px/1 "Lilita One",sans-serif;color:var(--gold);text-shadow:0 3px 0 var(--red)}.cnt span{font:16px "Lilita One",sans-serif;opacity:.85;letter-spacing:.04em}
-.below{margin-top:12px;color:#fff}.below .stats{font-size:16px;margin-top:8px}.below .stats b{font-size:24px}
+.prow{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.cnt{font:20px "Lilita One",sans-serif;letter-spacing:.02em}.cnt b{font-size:30px;color:var(--gold);text-shadow:0 2px 0 var(--red);margin:0 2px}
+.togo{font-size:15px;opacity:.85}
+.strip{display:grid;grid-template-columns:repeat(50,minmax(0,1fr));gap:2px;margin-top:8px;height:16px}
+.strip i{border-radius:3px;background:rgba(255,255,255,.16)}
+.strip i.h{background:#6aa8ff}.strip i.m{background:var(--red)}.strip i.c{background:var(--gold);animation:cur 1s ease-in-out infinite}
+@keyframes cur{50%{opacity:.35}}
+.scards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sc1{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:8px 12px}
+.sc1 .lbl{display:block;font-size:13px;opacity:.8;letter-spacing:.04em}
+.sc1 .big{font:20px "Lilita One",sans-serif}.sc1 .big b{font-size:32px;color:var(--gold)}.sc1 .big i{font-style:normal}
+.sc1 .pct{font-size:15px;opacity:.85;margin-left:8px}
+.strk{margin-top:10px;min-height:30px}#streak{display:inline-block}
+.below{margin-top:12px;color:#fff}
 #target.bump{animation:bump .4s}
 @keyframes bump{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.08);opacity:1}}
 .stats{display:flex;gap:16px;margin-top:6px;font-size:14px;flex-wrap:wrap;align-items:center}
@@ -167,7 +178,12 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
       <div class="mapin"><svg id="map" viewBox="0 0 960 600" role="img" aria-label="US map, tap the named state"></svg></div>
       <button id="zoomx" aria-label="Show full map"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M7.5 10.5h6M15.5 15.5l5 5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     </div>
-    <div class="below"><div class="prow"><span class="cnt"><b id="count">1</b><span>of 50</span></span><div class="prog"><i id="prog"></i></div></div><div class="stats"><span>Map <b id="sMap">0</b></span><span>Capitals <b id="sCap">0</b></span><span id="streak"></span></div></div>
+    <div class="below">
+      <div class="prow"><span class="cnt">State <b id="count">1</b> of 50</span><span class="togo" id="togo">50 to go</span></div>
+      <div class="strip" id="strip" aria-hidden="true"></div>
+      <div class="scards"><div class="sc1"><span class="lbl">States</span><span class="big"><b id="sMap">0</b> of <i id="sMapN">0</i></span><span class="pct" id="sMapP"></span></div><div class="sc1"><span class="lbl">Capitals</span><span class="big"><b id="sCap">0</b> of <i id="sCapN">0</i></span><span class="pct" id="sCapP"></span></div></div>
+      <div class="strk"><span id="streak"></span></div>
+    </div>
     <div class="tray" id="tray"><div class="wrap">
     <div id="msg"></div>
     <div class="cap" id="cap"><h3 id="capq">Capital?</h3><div class="opts" id="opts"></div></div>
@@ -355,12 +371,19 @@ function play(){
 }
 function fitTarget(){const t=$('target');let f=Math.min(110,innerWidth*.2);t.style.fontSize=f+'px';while(t.scrollWidth>t.clientWidth&&f>28){f-=2;t.style.fontSize=f+'px'}}
 addEventListener('resize',()=>{if($('game').classList.contains('on'))fitTarget()});
+function updateStats(){
+  const nM=Object.keys(G.res).length,nC=Object.keys(G.capRes).length,pc=(x,n)=>n?Math.round(x/n*100)+'%':'';
+  $('count').textContent=Math.min(G.i+1,50);$('togo').textContent=(50-nM)+' to go';
+  $('sMap').textContent=G.map;$('sMapN').textContent=nM;$('sMapP').textContent=pc(G.map,nM);
+  $('sCap').textContent=G.cap;$('sCapN').textContent=nC;$('sCapP').textContent=pc(G.cap,nC);
+  $('streak').textContent=G.streak>=3?`${G.streak} in a row`:'';
+  $('strip').innerHTML=G.order.map((a,k)=>`<i class="${G.res[a]===1?'h':G.res[a]===0?'m':k===G.i?'c':''}"></i>`).join('');
+}
 function showTurn(){
   if(G.i>=50)return finish();
   const a=G.order[G.i];busy=false;
   $('target').textContent=S[a].name;fitTarget();$('target').classList.remove('bump');void $('target').offsetWidth;$('target').classList.add('bump');
-  $('count').textContent=G.i+1;$('sMap').textContent=G.map;$('sCap').textContent=G.cap;
-  $('streak').textContent=G.streak>=3?`${G.streak} in a row`:'';$('prog').style.width=(G.i/50*100)+'%';
+  updateStats();
   $('msg').innerHTML='';$('cap').classList.remove('on');$('next').classList.remove('on');$('tray').classList.remove('on');
   if(G.phase==='cap')askCap(a);
 }
@@ -392,7 +415,7 @@ function answerTap(t){
     G.res[a]=1;G.map++;G.streak++;const p=P(a);paintMap();p.parentNode.appendChild(p);p.classList.add('pop');
     SND.hit(G.streak);{const mb=$('mapbox');mb.classList.remove('glow');void mb.offsetWidth;mb.classList.add('glow')}if(G.streak>0&&G.streak%5===0){setTimeout(()=>SND.streak(),280);if(G.streak%10===0)confetti(70)}
     $('tray').classList.add('on');$('msg').innerHTML=`<b>${['Got it.','Nailed it.','Bingo.','Yes sir.','Right on.'][Math.random()*5|0]}</b>${G.streak>=3?` ${G.streak} in a row.`:''}`;
-    $('sMap').textContent=G.map;$('streak').textContent=G.streak>=3?`${G.streak} in a row`:'';
+    updateStats();
     G.phase='cap';saveCur();setTimeout(()=>{askCap(a)},350);
   }else{
     G.res[a]=0;G.streak=0;G.missMap.push({a,t});G.capRes[a]=0;G.missCap.push({a,p:'(map missed)'});
@@ -400,7 +423,7 @@ function answerTap(t){
     const wp=P(t),tp=P(a);wp.setAttribute('class','wrong');tp.parentNode.appendChild(tp);tp.setAttribute('class','show');{const c=MAP[a].c,b=MAP[a].bb;if(b[2]<45||b[3]<45){const r=document.createElementNS('http://www.w3.org/2000/svg','circle');r.setAttribute('class','ring');r.setAttribute('cx',c[0]);r.setAttribute('cy',c[1]);r.setAttribute('r',Math.max(b[2],b[3])/2+14);$('map').appendChild(r)}}
     
     $('tray').classList.add('on');$('msg').innerHTML=`<b>That's ${esc(S[t].name)}.</b> ${esc(S[a].name)} is the one flashing gold. Its capital is ${esc(S[a].cap)}.`;
-    clearInterval(blink);blink=setInterval(()=>{for(const x of $('map').querySelectorAll('.show,.ring'))x.classList.toggle('lit')},420);$('streak').textContent='';G.i++;G.phase='tap';saveCur();
+    clearInterval(blink);blink=setInterval(()=>{for(const x of $('map').querySelectorAll('.show,.ring'))x.classList.toggle('lit')},420);G.i++;G.phase='tap';saveCur();updateStats();
     $('next').textContent=G.i>=50?'See your score':'Next state';$('next').classList.add('on');
   }
 }
@@ -415,7 +438,7 @@ $('opts').addEventListener('click',e=>{
   for(const x of $('opts').children){if(x.dataset.v===S[a].cap)x.classList.add('right');else if(x===b)x.classList.add('wrong')}$('opts').classList.add('done');if(ok){const c=$('cap');c.classList.remove('good');void c.offsetWidth;c.classList.add('good')}
   if(ok){G.cap++;G.capRes[a]=1;SND.capOk();$('msg').innerHTML='<b>Capital right.</b> +1'}
   else{G.capRes[a]=0;G.missCap.push({a,p:v});SND.capNo();$('msg').innerHTML=`<b>Not quite.</b> It's ${esc(S[a].cap)}.`}
-  $('sCap').textContent=G.cap;G.phase='tap';G.i++;saveCur();
+  G.phase='tap';G.i++;saveCur();updateStats();
   $('next').textContent=G.i>=50?'See your score':'Next state';$('next').classList.add('on');
 });
 $('next').onclick=()=>{clearInterval(blink);$('map').querySelectorAll('.ring').forEach(x=>x.remove());paintMap();zoom(false);showTurn()};
