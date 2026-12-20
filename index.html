@@ -60,6 +60,13 @@ button:active{transform:translateY(2px) scale(.98)}
 .how{text-align:left}.how h3{font-size:24px;margin:0 0 10px;color:var(--ink)}.how ol{margin:0 0 14px;padding-left:22px;font-size:17px}.how li{margin:8px 0}
 .how .ico{display:inline-flex;vertical-align:-5px;background:var(--line);border-radius:6px;padding:2px 4px}
 .how .note{font-size:14px;color:var(--mute);margin:0 0 14px}
+.every{margin:10px 0 0;font-size:15px;opacity:.9}.every b{color:var(--gold)}
+.cmp{background:var(--card);border-radius:18px;padding:12px 16px}
+.cmp h3{margin:0 0 8px;font-size:20px;color:var(--ink)}
+.cmp .row2{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 14px;align-items:center;font-size:15px}
+.cmp .row2 b{font:22px "Lilita One",sans-serif;color:var(--blue)}.cmp .row2 .ev{color:var(--mute)}
+.cmp .note{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.statsv{text-align:center}.statsv h3{font-size:24px;margin:0 0 12px;color:var(--ink)}.statsv .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.statsv .g div{background:var(--line);border-radius:14px;padding:10px}.statsv .g b{display:block;font:30px "Lilita One",sans-serif;color:var(--blue)}.statsv .g span{font-size:13px;color:var(--mute)}
 .start{display:grid;gap:12px;margin:18px 0}
 .big{font-size:21px;min-height:62px}
 .row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -84,6 +91,7 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
   <header><button id="mute" class="snd on" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sw"><i></i></span></button><div class="wrap">
     <div class="logo"><span class="t1">THE</span><h1>50 Nifty</h1><span class="t3">United States</span></div>
     <p class="sub">We call out a state. You find it.<br>Then name the capital. Go for 50 for 50.</p>
+    <p class="every" id="everyH" hidden></p>
     <div class="bests" id="bests" hidden><div><b id="bMap">0/50</b><span>Your best states</span></div><div><b id="bCap">0/50</b><span>Your best capitals</span></div><div><b id="bRuns">0</b><span>Runs played</span></div></div>
     <div class="start">
       <button id="resume" class="gl gold big" hidden>Resume run</button>
@@ -219,6 +227,7 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
     <p id="endNote"></p>
   </div></div>
   <div class="wrap">
+    <div class="endb"><div class="cmp" id="cmp" hidden></div></div>
     <div class="endb" id="endDetail"></div>
     <div class="endb"><button id="again" class="gl gr big">Play again</button><button id="save2" class="savebtn" style="background:var(--card);color:var(--ink);border-color:var(--line)" hidden>Save the game to your home screen</button><button id="home2" class="gl gw">Back to record</button></div>
   </div>
@@ -364,7 +373,7 @@ function svgPt(e){const s=$('map'),pt=s.createSVGPoint();pt.x=e.clientX;pt.y=e.c
 // ---- game ----
 let busy=false,blink=null;
 const saveCur=()=>store('states50.cur',G);
-function newRun(){SND.start();G={order:shuffle(ORDER),i:0,res:{},capRes:{},missMap:[],missCap:[],streak:0,map:0,cap:0,sec:0,phase:'tap'};saveCur();play()}
+function newRun(){SND.start();logEvent('start');G={order:shuffle(ORDER),i:0,res:{},capRes:{},missMap:[],missCap:[],streak:0,map:0,cap:0,sec:0,phase:'tap'};saveCur();play()}
 let clock=null;
 function play(){
   $('home').style.display='none';$('end').classList.remove('on');$('game').classList.add('on');scrollTo(0,0);
@@ -453,7 +462,7 @@ function finish(){
   const missCap=G.missCap.filter(x=>x.p!=='(map missed)');
   const r={t:Date.now(),map:G.map,cap:G.cap,sec:G.sec,missMap:G.missMap,missCap};
   const prevBest=Math.max(0,...runs.map(x=>x.map)),prevCap=Math.max(0,...runs.map(x=>x.cap));
-  runs.push(r);store('states50.runs.v1',runs);store('states50.cur',null);
+  runs.push(r);store('states50.runs.v1',runs);logEvent('finish',r);$('cmp').hidden=true;setTimeout(()=>showCompare(r),800);store('states50.cur',null);
   $('game').classList.remove('on');$('end').classList.add('on');scrollTo(0,0);
   $('eMap').textContent=r.map;$('eCap').textContent=r.cap;
   const perfect=r.map===50;
@@ -492,6 +501,23 @@ function showHow(){
 }
 $('howm').addEventListener('click',e=>{if(e.target.id==='howm')closeHow()});
 $('save').onclick=async()=>{if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;if(r&&r.outcome==='accepted')$('save').hidden=true}else showHow()};
+
+// ---- anonymous play stats (Supabase) ----
+const SB='https://vkwqmnwdzqfmgeelomek.supabase.co',SK='sb_publishable_Q6eMyyhmaQdL9vuozoLlUg_Buc5UAEx';
+let DEV=load('states50.dev',null);if(!DEV){DEV=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,24);store('states50.dev',DEV)}
+function sbPost(path,body){return fetch(SB+'/rest/v1/'+path,{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body),keepalive:true}).catch(()=>{})}
+function logEvent(kind,r){sbPost('nifty_events',kind==='finish'?{device:DEV,kind,states:r.map,capitals:r.cap,secs:Math.min(r.sec,86400)}:{device:DEV,kind})}
+let STATS=null;
+function getStats(){return fetch(SB+'/rest/v1/rpc/nifty_stats',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).then(j=>{STATS=j;showEvery();return j}).catch(()=>null)}
+function showEvery(){const h=$('everyH');if(!STATS||!STATS.runs){h.hidden=true;return}
+  h.innerHTML=`Everyone's average: States <b>${STATS.avg_states}%</b> · Capitals <b>${STATS.avg_capitals}%</b> · ${STATS.devices_finished} ${STATS.devices_finished===1?'player':'players'}`;h.hidden=false}
+function showCompare(r){getStats().then(st=>{const c=$('cmp');if(!st||!st.runs){c.hidden=true;return}
+  const ys=Math.round(r.map*2),yc=Math.round(r.cap*2),d=ys-st.avg_states;
+  c.innerHTML=`<h3>How you stack up</h3><div class="row2"><span></span><span class="ev">You</span><span class="ev">Everyone</span><span>States</span><b>${ys}%</b><span class="ev">${st.avg_states}%</span><span>Capitals</span><b>${yc}%</b><span class="ev">${st.avg_capitals}%</span></div><p class="note">${d>0?`You beat the average by ${d} points.`:d===0?'Right on the average.':`${-d} points under the average. Run it back.`} Based on ${st.runs} ${st.runs===1?'run':'runs'} from ${st.devices_finished} ${st.devices_finished===1?'player':'players'}.</p>`;c.hidden=false})}
+function showStatsPage(){getStats().then(st=>{if(!st)return;$('howc').innerHTML=`<div class="statsv"><h3>50 Nifty stats</h3><div class="g"><div><b>${st.devices}</b><span>Devices that started</span></div><div><b>${st.devices_finished}</b><span>Devices that finished</span></div><div><b>${st.runs}</b><span>Runs finished</span></div><div><b>${st.perfect}</b><span>Perfect maps</span></div><div><b>${st.avg_states??'–'}%</b><span>Avg states</span></div><div><b>${st.avg_capitals??'–'}%</b><span>Avg capitals</span></div></div><button class="gl gr" id="howok" style="width:100%">Close</button></div>`;$('howm').classList.add('on');$('howok').onclick=()=>{closeHow();history.replaceState(null,'',location.pathname)}})}
+if(location.hash==='#stats')setTimeout(showStatsPage,300);
+addEventListener('hashchange',()=>{if(location.hash==='#stats')showStatsPage()});
+getStats();
 
 setMute(muted);home();
 $('go').disabled=true;$('go').textContent='Loading map…';
