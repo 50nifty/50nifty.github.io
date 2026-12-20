@@ -106,8 +106,8 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
 .gbar button{min-height:38px;padding:6px 14px;font-size:14px;border-radius:12px}
 .find{margin:10px 0 0;font:clamp(20px,5.5vw,28px)/1 "Lilita One",sans-serif;color:var(--gold);letter-spacing:.1em}
 #target{font:64px/1.1 "Lilita One",sans-serif;text-shadow:0 4px 0 var(--red);white-space:nowrap;overflow:hidden;padding-bottom:4px}
-.quit{background:none;color:rgba(255,255,255,.75);text-decoration:underline;text-underline-offset:3px;font-size:15px;min-height:40px;padding:6px 2px;box-shadow:none}
-.prow{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.quit{background:none;color:rgba(255,255,255,.6);text-decoration:underline;text-underline-offset:3px;font-size:15px;min-height:40px;padding:6px 2px;box-shadow:none}
+.prow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.prow .togo{margin-left:auto}
 .cnt{font:20px "Lilita One",sans-serif;letter-spacing:.02em}.cnt b{font-size:30px;color:var(--gold);text-shadow:0 2px 0 var(--red);margin:0 2px}
 .togo{font-size:15px;opacity:.85}
 .strip{display:grid;grid-template-columns:repeat(50,minmax(0,1fr));gap:2px;margin-top:8px;height:16px}
@@ -119,7 +119,9 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
 .sc1 .lbl{display:block;font-size:13px;opacity:.8;letter-spacing:.04em}
 .sc1 .big{font:20px "Lilita One",sans-serif}.sc1 .big b{font-size:32px;color:var(--gold)}.sc1 .big i{font-style:normal}
 .sc1 .pct{font-size:15px;opacity:.85;margin-left:8px}
-.strk{margin-top:10px;min-height:30px}#streak{display:inline-block}
+.endrun{text-align:center;margin-top:18px}
+.mini{font:22px "Lilita One",sans-serif;letter-spacing:.02em;text-shadow:0 2px 0 var(--red)}
+.prow #streak{margin-right:auto;font-size:14px;padding:1px 10px;align-self:center}
 .below{margin-top:12px;color:#fff}
 #target.bump{animation:bump .4s}
 @keyframes bump{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.08);opacity:1}}
@@ -169,7 +171,7 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
 </style>
 <section id="game">
   <div class="gtop"><div class="wrap">
-    <div class="gbar"><button id="quit" class="quit">Quit</button><button id="mute2" class="snd on" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sw"><i></i></span></button></div>
+    <div class="gbar"><span class="mini">50 Nifty</span><button id="mute2" class="snd on" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sw"><i></i></span></button></div>
     <div class="find">FIND</div>
     <div id="target">Texas</div>
   </div></div>
@@ -179,10 +181,10 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
       <button id="zoomx" aria-label="Show full map"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M7.5 10.5h6M15.5 15.5l5 5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     </div>
     <div class="below">
-      <div class="prow"><span class="cnt">State <b id="count">1</b> of 50</span><span class="togo" id="togo">50 to go</span></div>
+      <div class="prow"><span class="cnt">State <b id="count">1</b> of 50</span><span id="streak"></span><span class="togo" id="togo">50 to go</span></div>
       <div class="strip" id="strip" aria-hidden="true"></div>
       <div class="scards"><div class="sc1"><span class="lbl">States</span><span class="big"><b id="sMap">0</b> of <i id="sMapN">0</i></span><span class="pct" id="sMapP"></span></div><div class="sc1"><span class="lbl">Capitals</span><span class="big"><b id="sCap">0</b> of <i id="sCapN">0</i></span><span class="pct" id="sCapP"></span></div></div>
-      <div class="strk"><span id="streak"></span></div>
+      <div class="endrun"><button id="quit" class="quit">End this run</button></div>
     </div>
     <div class="tray" id="tray"><div class="wrap">
     <div id="msg"></div>
