@@ -111,14 +111,15 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
 #map path{fill:var(--un);stroke:var(--card);stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .25s}
 #map path.hit{fill:var(--hit)}#map path.miss{fill:var(--miss)}
 #map path.wrong{fill:var(--miss);stroke:var(--ink);stroke-width:2}
-#map path.show{fill:var(--gold);stroke:var(--ink);stroke-width:2;animation:pulse .6s 3}
+#map path.show{fill:var(--gold);stroke:var(--ink);stroke-width:2;transition:fill .15s}#map path.show.lit{fill:#fff6d6}
+#map .ring.lit{stroke:#fff}
 #map path.pop{transform-box:fill-box;transform-origin:center;animation:pop .45s}
 @keyframes pop{35%{transform:scale(1.35)}}
 @keyframes pulse{50%{opacity:.35}}
 .mapin{position:relative}
 #zoomx{position:absolute;top:10px;right:10px;min-height:38px;padding:6px 14px;font-size:14px;display:none}
 #zoomx.on{display:block}
-#map .ring{fill:none;stroke:var(--gold);stroke-width:4;vector-effect:non-scaling-stroke;pointer-events:none;animation:ring 1s ease-out 3}
+#map .ring{fill:none;stroke:var(--gold);stroke-width:4;vector-effect:non-scaling-stroke;pointer-events:none;animation:ring 1s ease-out infinite}
 @keyframes ring{0%{opacity:1;stroke-width:5}100%{opacity:.15;stroke-width:2}}
 #msg{min-height:30px;margin:8px 2px 0;font-size:17px;color:#fff}
 #msg b{font-weight:700;color:var(--gold)}
@@ -320,7 +321,7 @@ function paintMap(){for(const a of ORDER){const p=P(a);p.setAttribute('class',G.
 function svgPt(e){const s=$('map'),pt=s.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(s.getScreenCTM().inverse())}
 
 // ---- game ----
-let busy=false;
+let busy=false,blink=null;
 const saveCur=()=>store('states50.cur',G);
 function newRun(){SND.start();G={order:shuffle(ORDER),i:0,res:{},capRes:{},missMap:[],missCap:[],streak:0,map:0,cap:0,sec:0,phase:'tap'};saveCur();play()}
 let clock=null;
@@ -376,7 +377,7 @@ function answerTap(t){
     const wp=P(t),tp=P(a);wp.setAttribute('class','wrong');tp.parentNode.appendChild(tp);tp.setAttribute('class','show');{const c=MAP[a].c,b=MAP[a].bb;if(b[2]<45||b[3]<45){const r=document.createElementNS('http://www.w3.org/2000/svg','circle');r.setAttribute('class','ring');r.setAttribute('cx',c[0]);r.setAttribute('cy',c[1]);r.setAttribute('r',Math.max(b[2],b[3])/2+14);$('map').appendChild(r)}}
     
     $('msg').innerHTML=`<b>That's ${esc(S[t].name)}.</b> ${esc(S[a].name)} is the one flashing gold. Its capital is ${esc(S[a].cap)}.`;
-    $('streak').textContent='';G.i++;G.phase='tap';saveCur();
+    clearInterval(blink);blink=setInterval(()=>{for(const x of $('map').querySelectorAll('.show,.ring'))x.classList.toggle('lit')},420);$('streak').textContent='';G.i++;G.phase='tap';saveCur();
     $('next').textContent=G.i>=50?'See your score':'Next state';$('next').classList.add('on');
   }
 }
@@ -394,7 +395,7 @@ $('opts').addEventListener('click',e=>{
   $('sCap').textContent=G.cap;G.phase='tap';G.i++;saveCur();
   $('next').textContent=G.i>=50?'See your score':'Next state';$('next').classList.add('on');$('next').scrollIntoView({block:'nearest',behavior:'smooth'});
 });
-$('next').onclick=()=>{$('map').querySelectorAll('.ring').forEach(x=>x.remove());paintMap();zoom(false);showTurn();scrollTo({top:0,behavior:'smooth'})};
+$('next').onclick=()=>{clearInterval(blink);$('map').querySelectorAll('.ring').forEach(x=>x.remove());paintMap();zoom(false);showTurn();scrollTo({top:0,behavior:'smooth'})};
 $('quit').onclick=()=>$('modal').classList.add('on');
 $('mNo').onclick=()=>$('modal').classList.remove('on');
 $('mYes').onclick=()=>{$('modal').classList.remove('on');clearInterval(clock);store('states50.cur',null);G=null;home()};
