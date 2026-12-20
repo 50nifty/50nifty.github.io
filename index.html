@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>50 Nifty United States</title>
 <meta name="claude:search" content="50 Nifty United States, a red white and blue phone map game. The game names a state in random order and you tap it on the map, then pick its capital from four cities in that state. Glossy buttons, bugle calls, Yankee Doodle and star confetti mark hits, misses and perfect runs, small Northeast states zoom in for tapping, and each dated run is saved with the states you missed. Like a geography quiz or map drill.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b2a6f">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="50 Nifty">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -47,6 +55,11 @@ button:active{transform:translateY(2px) scale(.98)}
 .bests[hidden]{display:none}.bests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
 .bests div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:8px}
 .bests b{font:clamp(24px,7vw,32px) "Lilita One",sans-serif;display:block;line-height:1.1}.bests span{font-size:13px;opacity:.9}
+.savebtn{display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:500;font-size:16px}
+.savebtn[hidden]{display:none}
+.how{text-align:left}.how h3{font-size:24px;margin:0 0 10px;color:var(--ink)}.how ol{margin:0 0 14px;padding-left:22px;font-size:17px}.how li{margin:8px 0}
+.how .ico{display:inline-flex;vertical-align:-5px;background:var(--line);border-radius:6px;padding:2px 4px}
+.how .note{font-size:14px;color:var(--mute);margin:0 0 14px}
 .start{display:grid;gap:12px;margin:18px 0}
 .big{font-size:21px;min-height:62px}
 .row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -75,6 +88,7 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
     <div class="start">
       <button id="resume" class="gl gold big" hidden>Resume run</button>
       <button id="go" class="gl gr big">Start a new run</button>
+      <button id="save" class="savebtn" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Save the game to your home screen</button>
       
     </div>
   </div></header>
@@ -180,10 +194,11 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
   </div></div>
   <div class="wrap">
     <div class="endb" id="endDetail"></div>
-    <div class="endb"><button id="again" class="gl gr big">Play again</button><button id="home2" class="gl gw">Back to record</button></div>
+    <div class="endb"><button id="again" class="gl gr big">Play again</button><button id="save2" class="savebtn" style="background:var(--card);color:var(--ink);border-color:var(--line)" hidden>Save the game to your home screen</button><button id="home2" class="gl gw">Back to record</button></div>
   </div>
 </section>
 <canvas id="fx"></canvas>
+<div class="modal" id="howm"><div class="how" id="howc"></div></div>
 <div class="modal" id="modal"><div><p style="margin-top:0">Quit this run? It won't be saved to your record.</p><div class="opts"><button id="mNo" class="gl gw">Keep playing</button><button id="mYes" class="gl gr">Quit</button></div></div></div>
 
 <script>
@@ -412,13 +427,38 @@ function finish(){
   $('endTitle').textContent=perfect&&r.cap===50?'All 50, all capitals!':perfect?'Perfect map!':r.map>=45?'So close!':'Run complete';
   $('endNote').textContent=(runs.length>1&&(r.map>prevBest||r.cap>prevCap)?'New personal best. ':'')+`Time ${fmtTime(r.sec)}`;
   $('endDetail').innerHTML=`<div class="box">${missList(r)}</div>`;
-  SND.fanfare(perfect);if(perfect)confetti(220);else if(r.map>=45)confetti(90);
+  SND.fanfare(perfect);$('save2').hidden=standalone;if(perfect)confetti(220);else if(r.map>=45)confetti(90);
   G=null;
 }
+$('save2').onclick=()=>$('save').click();
 $('again').onclick=()=>{ctx();newRun()};$('home2').onclick=home;
 $('go').onclick=()=>{ctx();newRun()};
 $('resume').onclick=()=>{ctx();G=load('states50.cur',null);if(G)play()};
 document.addEventListener('visibilitychange',()=>{if(G)saveCur()});
+
+
+// ---- save to home screen ----
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAndroid=/Android/.test(ua);
+const inApp=/FBAN|FBAV|Instagram|Line\/|GSA\//.test(ua);
+let deferred=null;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+addEventListener('appinstalled',()=>{$('save').hidden=true;closeHow()});
+$('save').hidden=standalone;
+const SHARE='<span class="ico"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1" fill="none" stroke="#1d4fd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+const DOTS='<span class="ico"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg></span>';
+function closeHow(){$('howm').classList.remove('on')}
+function showHow(){
+  let h='<h3>Save 50 Nifty to your phone</h3>';
+  if(isIOS){h+=`<ol><li>Tap the Share button ${SHARE} at the bottom of Safari (or the top of Chrome).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Look for the red, white and blue 50 icon.</li></ol>`+(inApp?'<p class="note">If you opened this from another app, first open it in Safari.</p>':'')}
+  else if(isAndroid){h+=`<ol><li>Tap the menu ${DOTS} at the top right of Chrome.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Tap <b>Install</b> or <b>Add</b>.</li></ol>`}
+  else{h+='<ol><li>Open 50nifty.github.io on your phone.</li><li>Use your browser menu to add it to your home screen.</li></ol>'}
+  h+='<p class="note">It opens full screen like an app and remembers your record.</p><button class="gl gr" id="howok" style="width:100%">Got it</button>';
+  $('howc').innerHTML=h;$('howm').classList.add('on');$('howok').onclick=closeHow;
+}
+$('howm').addEventListener('click',e=>{if(e.target.id==='howm')closeHow()});
+$('save').onclick=async()=>{if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;if(r&&r.outcome==='accepted')$('save').hidden=true}else showHow()};
 
 setMute(muted);home();
 $('go').disabled=true;$('go').textContent='Loading map…';

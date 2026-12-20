@@ -1,0 +1,15 @@
+{
+  "name": "50 Nifty United States",
+  "short_name": "50 Nifty",
+  "description": "Find all 50 states on the map and name their capitals.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b2a6f",
+  "theme_color": "#0b2a6f",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
