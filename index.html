@@ -45,7 +45,7 @@ button:active{transform:translateY(2px) scale(.98)}
 .snd.on{color:#4ade80}.snd.on .sw{background:#22c55e}.snd.on .sw i{transform:translateX(14px)}
 .snd .x{display:none}.snd:not(.on) .x{display:inline}.snd:not(.on) .w{display:none}.snd:not(.on){color:rgba(255,255,255,.7)}
 #home header{position:relative}
-#home .snd{position:absolute;top:12px;right:12px}
+#home #mute{position:absolute;top:12px;right:12px}
 
 .logo{display:inline-block;transform:rotate(-2deg)}
 .logo .t1{font:clamp(20px,5.5vw,28px) "Lilita One",sans-serif;color:var(--gold);letter-spacing:.06em;display:block}
@@ -67,6 +67,30 @@ button:active{transform:translateY(2px) scale(.98)}
 .cmp .row2 b{font:22px "Lilita One",sans-serif;color:var(--blue)}.cmp .row2 .ev{color:var(--mute)}
 .cmp .note{margin:8px 0 0;font-size:14px;color:var(--mute)}
 .statsv{text-align:center}.statsv h3{font-size:24px;margin:0 0 12px;color:var(--ink)}.statsv .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.statsv .g div{background:var(--line);border-radius:14px;padding:10px}.statsv .g b{display:block;font:30px "Lilita One",sans-serif;color:var(--blue)}.statsv .g span{font-size:13px;color:var(--mute)}
+.newtag{font:12px Rubik,sans-serif;font-weight:700;background:var(--gold);color:#4a2b00;border-radius:999px;padding:2px 8px;vertical-align:4px;text-shadow:none}
+.sprrow{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff;font-size:14px;margin-top:-4px}
+.tsw{display:flex;align-items:center;gap:8px}.tsw .snd{padding:6px 8px}
+#sprint{display:none;min-height:100vh;min-height:100dvh;color:#fff}#sprint.on{display:block}
+.sp-top{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+.sp-q{margin:10px 0 0;font:clamp(18px,5vw,24px)/1 "Lilita One",sans-serif;color:var(--gold);letter-spacing:.08em}
+#spName{font:56px/1.1 "Lilita One",sans-serif;text-shadow:0 4px 0 var(--red);white-space:nowrap;overflow:hidden;padding-bottom:4px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pick button{aspect-ratio:1;background:var(--card);border-radius:20px;padding:10px;box-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 20px rgba(0,0,0,.25);transition:transform .12s}
+.pick svg{width:100%;height:100%;display:block}.pick path{fill:var(--blue);stroke:none}
+.pick button.ok{box-shadow:0 0 0 6px #2fbf62,0 10px 24px rgba(47,191,98,.6);animation:pop2 .45s}.pick button.ok path{fill:#1f9d4f}
+.pick button.no{box-shadow:0 0 0 6px var(--red);animation:shake .4s}.pick button.no path{fill:var(--red)}
+@keyframes pop2{40%{transform:scale(1.07)}}
+.sp-info{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+.sp-info .cnt b{font-size:28px}
+#spClock{font:30px "Lilita One",sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+#spPen{color:var(--red);font-weight:700;margin-left:6px;opacity:0;transition:opacity .2s}#spPen.on{opacity:1}
+.mini-map{margin-top:10px;background:rgba(255,255,255,.06);border-radius:14px;padding:6px}
+.mini-map svg{width:100%;height:auto;display:block}.mini-map path{fill:rgba(255,255,255,.14);stroke:var(--navy);stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .2s}
+.mini-map path.at{fill:var(--gold)}
+#spEnd{display:none;text-align:center;padding:18px 0 30px}#spEnd.on{display:block}
+#spEnd h2{font-size:clamp(34px,9vw,50px);text-shadow:0 4px 0 var(--red)}
+#spEnd .bigs{font:clamp(54px,15vw,76px)/1 "Lilita One",sans-serif;color:var(--gold);margin:14px 0 4px}
+#spEnd .box{text-align:left;color:var(--ink);margin-top:14px}
 .start{display:grid;gap:12px;margin:18px 0}
 .big{font-size:21px;min-height:62px}
 .row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -95,7 +119,9 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
     <div class="bests" id="bests" hidden><div><b id="bMap">0/50</b><span>Your best states</span></div><div><b id="bCap">0/50</b><span>Your best capitals</span></div><div><b id="bRuns">0</b><span>Runs played</span></div></div>
     <div class="start">
       <button id="resume" class="gl gold big" hidden>Resume run</button>
-      <button id="go" class="gl gr big">Start a new run</button>
+      <button id="go" class="gl gr big">Start a Map Run</button>
+      <button id="spr" class="gl gb big">Shape Sprint <span class="newtag">NEW</span></button>
+      <div class="sprrow"><span id="sprBest"></span><label class="tsw"><span>Timer</span><button id="tmr" class="snd on" aria-label="Timer" aria-pressed="true"><span class="sw"><i></i></span></button></label></div>
       <button id="save" class="savebtn" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Save the game to your home screen</button>
       
     </div>
@@ -219,6 +245,25 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
 .modal.on{display:grid}.modal>div{background:var(--card);border-radius:20px;padding:18px;max-width:340px}
 .modal .opts{grid-template-columns:1fr 1fr}
 </style>
+<section id="sprint"><div class="wrap">
+  <div id="spPlay">
+    <div class="sp-top"><span class="mini">50 Nifty</span><button id="mute3" class="snd on" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sw"><i></i></span></button></div>
+    <div class="sp-q">WHICH ONE IS</div>
+    <div id="spName">Texas</div>
+    <div class="pick" id="pick"><button data-k="0"></button><button data-k="1"></button></div>
+    <div class="sp-info"><span class="cnt"><b id="spN">1</b> of 50</span><span><span id="spClock">0:00.0</span><span id="spPen">+3</span></span><span id="spRight">0 right</span></div>
+    <div class="strip" id="spStrip" aria-hidden="true"></div>
+    <div class="mini-map"><svg id="spMap" viewBox="0 0 960 600" aria-hidden="true"></svg></div>
+    <div class="endrun"><button id="spQuit" class="quit">End this sprint</button></div>
+  </div>
+  <div id="spEnd">
+    <h2 id="spEndT">Sprint done</h2>
+    <div class="bigs" id="spEndBig">0:00</div>
+    <p id="spEndNote" style="margin:0;opacity:.9"></p>
+    <div class="box" id="spEndBox"></div>
+    <div class="endb"><button id="spAgain" class="gl gb big">Sprint again</button><button id="spHome" class="gl gw">Back home</button></div>
+  </div>
+</div></section>
 <section id="end">
   <div class="stripes"></div>
   <div class="endh"><div class="wrap">
@@ -330,7 +375,7 @@ const SND={
     if(perfect){const t2=seq(yd2,st,(f,tt,d)=>{brass(f,t+tt,d*.9,.15);tone(f*2,t+tt,d*.8,'triangle',.05)});for(let x=0;x<t2;x+=st*2)snare(t+x,.12);roll(t+t2,.6);brass(392,t+t2+.6,.9,.15);brass(494,t+t2+.6,.9,.12);brass(587,t+t2+.6,.9,.12)}
   }
 };
-function setMute(m){muted=m;store('states50.mute',m);for(const b of [$('mute'),$('mute2')]){b.classList.toggle('on',!m);b.setAttribute('aria-pressed',String(!m))}}
+function setMute(m){muted=m;store('states50.mute',m);for(const b of [$('mute'),$('mute2'),$('mute3')]){b.classList.toggle('on',!m);b.setAttribute('aria-pressed',String(!m))}}
 $('mute').onclick=()=>{setMute(!muted);if(!muted)SND.capOk()};$('mute2').onclick=()=>{setMute(!muted);if(!muted)SND.capOk()};
 
 // ---- confetti ----
@@ -347,7 +392,7 @@ function missList(r){
   return (m?`<p>States missed</p><ul>${m}</ul>`:'<p class="perfect">All 50 states</p>')+(c?`<p>Missed capitals</p><ul>${c}</ul>`:(r.missMap.length<50?'<p class="perfect">Every capital right</p>':''));
 }
 function home(){
-  for(const s of ['game','end'])$(s).classList.remove('on');$('home').style.display='block';scrollTo(0,0);
+  for(const s of ['game','end','sprint'])$(s).classList.remove('on');$('home').style.display='block';scrollTo(0,0);
   const bm=Math.max(0,...runs.map(r=>r.map)),bc=Math.max(0,...runs.map(r=>r.cap));
   $('bMap').textContent=bm+'/50';$('bCap').textContent=bc+'/50';$('bRuns').textContent=runs.length;$('bests').hidden=!runs.length;
   const cur=load('states50.cur',null);$('resume').hidden=!cur;if(cur)$('resume').textContent=`Resume run (${cur.i} of 50 done)`;
@@ -503,15 +548,15 @@ $('howm').addEventListener('click',e=>{if(e.target.id==='howm')closeHow()});
 $('save').onclick=async()=>{if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;if(r&&r.outcome==='accepted')$('save').hidden=true}else showHow()};
 
 // ---- anonymous play stats (Supabase) ----
-const SB='https://vkwqmnwdzqfmgeelomek.supabase.co',SK='sb_publishable_Q6eMyyhmaQdL9vuozoLlUg_Buc5UAEx';
+const DEMO=false;const SB='https://vkwqmnwdzqfmgeelomek.supabase.co',SK='sb_publishable_Q6eMyyhmaQdL9vuozoLlUg_Buc5UAEx';
 let DEV=load('states50.dev',null);if(!DEV){DEV=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,24);store('states50.dev',DEV)}
 function sbPost(path,body){return fetch(SB+'/rest/v1/'+path,{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body),keepalive:true}).catch(()=>{})}
-function logEvent(kind,r){sbPost('nifty_events',kind==='finish'?{device:DEV,kind,states:r.map,capitals:r.cap,secs:Math.min(r.sec,86400)}:{device:DEV,kind})}
+function logEvent(kind,r){if(DEMO)return;sbPost('nifty_events',kind==='finish'?{device:DEV,kind,states:r.map,capitals:r.cap,secs:Math.min(r.sec,86400)}:{device:DEV,kind})}
 let STATS=null;
 function getStats(){return fetch(SB+'/rest/v1/rpc/nifty_stats',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).then(j=>{STATS=j;showEvery();return j}).catch(()=>null)}
-function showEvery(){const h=$('everyH');if(!STATS||STATS.runs<10){h.hidden=true;return}
+function showEvery(){const h=$('everyH');if(!STATS||!(STATS.runs>=10)){h.hidden=true;return}
   h.innerHTML=`Everyone's average: States <b>${STATS.avg_states}%</b> · Capitals <b>${STATS.avg_capitals}%</b> · ${STATS.devices_finished} ${STATS.devices_finished===1?'player':'players'}`;h.hidden=false}
-function showCompare(r){getStats().then(st=>{const c=$('cmp');if(!st||st.runs<10){c.hidden=true;return}
+function showCompare(r){getStats().then(st=>{const c=$('cmp');if(!st||!(st.runs>=10)){c.hidden=true;return}
   const ys=Math.round(r.map*2),yc=Math.round(r.cap*2),d=ys-st.avg_states;
   c.innerHTML=`<h3>How you stack up</h3><div class="row2"><span></span><span class="ev">You</span><span class="ev">Everyone</span><span>States</span><b>${ys}%</b><span class="ev">${st.avg_states}%</span><span>Capitals</span><b>${yc}%</b><span class="ev">${st.avg_capitals}%</span></div><p class="note">${d>0?`You beat the average by ${d} points.`:d===0?'Right on the average.':`${-d} points under the average. Run it back.`} Based on ${st.runs} ${st.runs===1?'run':'runs'} from ${st.devices_finished} ${st.devices_finished===1?'player':'players'}.</p>`;c.hidden=false})}
 function showStatsPage(){getStats().then(st=>{if(!st)return;$('howc').innerHTML=`<div class="statsv"><h3>50 Nifty stats</h3><div class="g"><div><b>${st.devices}</b><span>Devices that started</span></div><div><b>${st.devices_finished}</b><span>Devices that finished</span></div><div><b>${st.runs}</b><span>Runs finished</span></div><div><b>${st.perfect}</b><span>Perfect maps</span></div><div><b>${st.avg_states??'–'}%</b><span>Avg states</span></div><div><b>${st.avg_capitals??'–'}%</b><span>Avg capitals</span></div></div><button class="gl gr" id="howok" style="width:100%">Close</button></div>`;$('howm').classList.add('on');$('howok').onclick=()=>{closeHow();history.replaceState(null,'',location.pathname)}})}
@@ -519,9 +564,64 @@ if(location.hash==='#stats')setTimeout(showStatsPage,300);
 addEventListener('hashchange',()=>{if(location.hash==='#stats')showStatsPage()});
 getStats();
 
+// ---- Shape Sprint ----
+let SH=null,SP=null,spTick=null,timerOn=load('states50.sprTimer',true),sprRuns=load('states50.sprint.v1',[]);
+fetch('shapes.json').then(r=>r.json()).then(j=>SH=j).catch(()=>{});
+const PAIRS=[['VT','NH'],['CO','WY'],['ND','SD'],['IA','IL'],['AR','LA'],['KS','NE'],['RI','DE'],['CT','NJ'],['MA','NJ'],['MD','MA'],['AK','TX'],['AL','MS'],['IN','OH'],['NM','AZ'],['MT','CA'],['UT','ID'],['WA','OR'],['GA','NC'],['KY','TN'],['WV','SC'],['MO','OK'],['MI','MN'],['NV','UT'],['ME','SC'],['PA','NY'],['WI','MI'],['FL','GA'],['HI','CT'],['VA','KY'],['WI','IA'],['OR','WY'],['TX','CA'],['MT','NM'],['NE','SD']];
+function setTimerSw(){const b=$('tmr');b.classList.toggle('on',timerOn);b.setAttribute('aria-pressed',String(timerOn))}
+$('tmr').onclick=()=>{timerOn=!timerOn;store('states50.sprTimer',timerOn);setTimerSw();sprBest()};setTimerSw();
+$('mute3').onclick=()=>{setMute(!muted);if(!muted)SND.capOk()};
+const fmtT=ms=>{const s=ms/1000;return Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0')};
+function sprBest(){const r=sprRuns.filter(x=>x.timed===timerOn);if(!r.length){$('sprBest').textContent=timerOn?'Race the clock':'Just the shapes, no clock';return}
+  $('sprBest').textContent=timerOn?'Best time: '+fmtT(Math.min(...r.map(x=>x.ms))):'Best: '+Math.max(...r.map(x=>x.right))+' of 50'}
+sprBest();
+function decoy(a){const hand=PAIRS.filter(p=>p.includes(a)).map(p=>p[0]===a?p[1]:p[0]);
+  if(hand.length&&Math.random()<.7)return hand[Math.random()*hand.length|0];
+  const k=SH[a].km2;const near=ORDER.filter(x=>x!==a).sort((x,y)=>Math.abs(Math.log(SH[x].km2/k))-Math.abs(Math.log(SH[y].km2/k))).slice(0,4);
+  return near[Math.random()*near.length|0]}
+function startSprint(){if(!SH||!MAP)return;SND.start();
+  SP={order:shuffle(ORDER),i:0,right:0,miss:[],res:{},ms:0,pen:0,last:performance.now(),busy:false,timed:timerOn};
+  $('home').style.display='none';$('sprint').classList.add('on');$('spPlay').style.display='';$('spEnd').classList.remove('on');scrollTo(0,0);
+  $('spMap').innerHTML=ORDER.map(a=>`<path data-a="${a}" d="${MAP[a].d}"/>`).join('');
+  $('spClock').parentElement.style.visibility=SP.timed?'visible':'hidden';
+  clearInterval(spTick);spTick=setInterval(()=>{if(!SP||SP.busy||!SP.timed)return;const now=performance.now();SP.ms+=now-SP.last;SP.last=now;$('spClock').textContent=fmtT(SP.ms+SP.pen)},100);
+  spTurn()}
+function shapeSvg(a,M){const b=SH[a].bb,cx=b[0]+b[2]/2,cy=b[1]+b[3]/2;return `<svg viewBox="${cx-M/2} ${cy-M/2} ${M} ${M}" aria-hidden="true"><path d="${SH[a].d}"/></svg>`}
+function spTurn(){
+  if(SP.i>=50)return spFinish();
+  const a=SP.order[SP.i],d=decoy(a),left=Math.random()<.5,pair=left?[a,d]:[d,a];
+  const M=Math.max(...pair.flatMap(x=>[SH[x].bb[2],SH[x].bb[3]]))*1.06;
+  const bs=$('pick').children;pair.forEach((x,k)=>{bs[k].dataset.a=x;bs[k].className='';bs[k].setAttribute('aria-label','Shape '+(k?'right':'left'));bs[k].innerHTML=shapeSvg(x,M)});
+  const t=$('spName');t.textContent=S[a].name;let f=Math.min(100,innerWidth*.18);t.style.fontSize=f+'px';while(t.scrollWidth>t.clientWidth&&f>26){f-=2;t.style.fontSize=f+'px'}
+  t.classList.remove('bump');void t.offsetWidth;t.classList.add('bump');
+  $('spN').textContent=SP.i+1;$('spRight').textContent=SP.right+' right';
+  $('spStrip').innerHTML=SP.order.map((x,k)=>`<i class="${SP.res[x]===1?'h':SP.res[x]===0?'m':k===SP.i?'c':''}"></i>`).join('');
+  for(const p of $('spMap').querySelectorAll('.at'))p.classList.remove('at');
+  SP.busy=false;SP.last=performance.now()}
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!SP||SP.busy)return;
+  const now=performance.now();if(SP.timed)SP.ms+=now-SP.last;SP.busy=true;
+  const a=SP.order[SP.i],ok=b.dataset.a===a,other=[...$('pick').children].find(x=>x!==b);
+  const mp=$('spMap').querySelector(`path[data-a="${a}"]`);mp.parentNode.appendChild(mp);mp.classList.add('at');
+  if(ok){SP.right++;SP.res[a]=1;SND.hit(SP.right);b.classList.add('ok')}
+  else{SP.res[a]=0;SP.miss.push({a,p:b.dataset.a});SND.miss();b.classList.add('no');other.classList.add('ok');if(SP.timed){SP.pen+=3000;const p=$('spPen');p.classList.add('on');setTimeout(()=>p.classList.remove('on'),900)}}
+  $('spClock').textContent=fmtT(SP.ms+SP.pen);$('spRight').textContent=SP.right+' right';
+  SP.i++;setTimeout(spTurn,ok?550:1300)});
+function spFinish(){clearInterval(spTick);const ms=Math.round(SP.ms+SP.pen);
+  const prev=sprRuns.filter(x=>x.timed===SP.timed);const r={t:Date.now(),timed:SP.timed,ms,right:SP.right,miss:SP.miss};sprRuns.push(r);store('states50.sprint.v1',sprRuns);
+  const best=SP.timed?!prev.length||ms<Math.min(...prev.map(x=>x.ms)):!prev.length||r.right>Math.max(...prev.map(x=>x.right));
+  $('spPlay').style.display='none';$('spEnd').classList.add('on');scrollTo(0,0);
+  $('spEndT').textContent=SP.right===50?'Perfect sprint!':'Sprint done';
+  $('spEndBig').textContent=SP.timed?fmtT(ms):SP.right+' / 50';
+  $('spEndNote').textContent=(SP.timed?`${SP.right} of 50 right · ${SP.miss.length} misses × 3 sec`:'No clock')+(best&&prev.length?' · New best!':'');
+  $('spEndBox').innerHTML=SP.miss.length?`<div class="box"><p>Mixed up</p><ul>${SP.miss.map(m=>`<li>${esc(S[m.a].name)} <span class="empty">(picked ${esc(S[m.p].name)})</span></li>`).join('')}</ul></div>`:'<div class="box"><p class="perfect">Every shape right</p></div>';
+  SND.fanfare(SP.right===50);if(SP.right===50)confetti(200);SP=null;sprBest()}
+$('spr').onclick=()=>{ctx();startSprint()};$('spAgain').onclick=()=>{ctx();startSprint()};
+$('spHome').onclick=()=>{$('sprint').classList.remove('on');home()};
+$('spQuit').onclick=()=>{clearInterval(spTick);SP=null;$('sprint').classList.remove('on');home()};
+
 setMute(muted);home();
 $('go').disabled=true;$('go').textContent='Loading map…';
-fetch('map.json').then(r=>r.json()).then(m=>{MAP=m;$('go').disabled=false;$('go').textContent='Start a new run'}).catch(()=>{$('go').textContent="Map didn't load. Reopen the page."});
+fetch('map.json').then(r=>r.json()).then(m=>{MAP=m;$('go').disabled=false;$('go').textContent='Start a Map Run'}).catch(()=>{$('go').textContent="Map didn't load. Reopen the page."});
 }
 </script>
 </body>
