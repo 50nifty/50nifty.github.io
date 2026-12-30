@@ -108,7 +108,7 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
 .hl li{display:grid;grid-template-columns:3.2em 4em 1fr;align-items:center;padding:8px 2px;border-bottom:1px dashed rgba(255,255,255,.15)}
 .hl li:nth-child(1){color:#ffd84d}.hl li:nth-child(2){color:#e6e9f5}.hl li:nth-child(3){color:#ffb36b}
 .hl li .s{text-align:right}.hl li.me{background:rgba(215,38,61,.35);border-radius:6px}
-.hl li.empty2{opacity:.35}
+.hl li.empty2{opacity:.35}.hl small{font:9px 'Press Start 2P',monospace;color:#ff8a95}
 .ini{text-align:center}.ini h3{font:18px "Press Start 2P",monospace;color:var(--red);line-height:1.4;margin:0 0 6px}
 .ini p{margin:0 0 12px;color:var(--ink)}
 .slots{display:flex;justify-content:center;gap:12px;margin:6px 0 14px}
@@ -151,7 +151,7 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
     <div class="tabs" role="tablist"><button id="tabMine" class="tab on" role="tab" aria-selected="true">My scores</button><button id="tabTop" class="tab" role="tab" aria-selected="false">Top 10</button></div>
     <div id="paneTop" hidden>
       <div class="hof"><h3>Map Run</h3><div class="hofsub">States + capitals, out of 100</div><ol id="topMap" class="hl"></ol></div>
-      <div class="hof"><h3>Shape Sprint</h3><div class="hofsub">Fastest timed sprints</div><ol id="topSpr" class="hl"></ol></div>
+      <div class="hof"><h3>Shape Sprint</h3><div class="hofsub">Fastest timed sprints · 5 sec per miss · 40+ right to qualify</div><ol id="topSpr" class="hl"></ol></div>
     </div>
     <div id="paneMine">
     <div class="board"><div class="bh"><h3>Map Run</h3><span class="bsub" id="mapSub">Find the state, then the capital</span></div>
@@ -283,7 +283,7 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
     <div class="sp-q">WHICH ONE IS</div>
     <div id="spName">Texas</div>
     <div class="pick" id="pick"><button data-k="0"></button><button data-k="1"></button></div>
-    <div class="sp-info"><span class="cnt"><b id="spN">1</b> of 50</span><span><span id="spClock">0:00.0</span><span id="spPen">+3</span></span><span id="spRight">0 right</span></div>
+    <div class="sp-info"><span class="cnt"><b id="spN">1</b> of 50</span><span><span id="spClock">0:00.0</span><span id="spPen">+5</span></span><span id="spRight">0 right</span></div>
     <div class="strip" id="spStrip" aria-hidden="true"></div>
     <div class="mini-map"><svg id="spMap" viewBox="0 0 960 600" aria-hidden="true"></svg></div>
     <div class="endrun"><button id="spQuit" class="quit">End this sprint</button></div>
@@ -607,6 +607,7 @@ getStats();
 
 // ---- Shape Sprint ----
 let SH=null,SP=null,spTick=null,timerOn=load('states50.sprTimer',true),sprRuns=load('states50.sprint.v1',[]);
+if(!load('states50.pen5',false)){sprRuns.forEach(r=>{if(r.timed)r.ms+=2000*r.miss.length});store('states50.sprint.v1',sprRuns);const mn=load('states50.mine',[]);mn.forEach(m=>{if(m.mode==='sprint')m.ms+=2000*(50-m.score)});store('states50.mine',mn);store('states50.pen5',true)}
 fetch('shapes.json').then(r=>r.json()).then(j=>SH=j).catch(()=>{});
 const PAIRS=[['VT','NH'],['CO','WY'],['ND','SD'],['IA','IL'],['AR','LA'],['KS','NE'],['RI','DE'],['CT','NJ'],['MA','NJ'],['MD','MA'],['AK','TX'],['AL','MS'],['IN','OH'],['NM','AZ'],['MT','CA'],['UT','ID'],['WA','OR'],['GA','NC'],['KY','TN'],['WV','SC'],['MO','OK'],['MI','MN'],['NV','UT'],['ME','SC'],['PA','NY'],['WI','MI'],['FL','GA'],['HI','CT'],['VA','KY'],['WI','IA'],['OR','WY'],['TX','CA'],['MT','NM'],['NE','SD']];
 function setTimerSw(){const b=$('tmr');b.classList.toggle('on',timerOn);b.setAttribute('aria-pressed',String(timerOn))}
@@ -644,16 +645,16 @@ $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
   const a=SP.order[SP.i],ok=b.dataset.a===a,other=[...$('pick').children].find(x=>x!==b);
   const mp=$('spMap').querySelector(`path[data-a="${a}"]`);mp.parentNode.appendChild(mp);mp.classList.add('at');
   if(ok){SP.right++;SP.res[a]=1;SND.hit(SP.right);b.classList.add('ok')}
-  else{SP.res[a]=0;SP.miss.push({a,p:b.dataset.a});SND.miss();b.classList.add('no');other.classList.add('ok');if(SP.timed){SP.pen+=3000;const p=$('spPen');p.classList.add('on');setTimeout(()=>p.classList.remove('on'),900)}}
+  else{SP.res[a]=0;SP.miss.push({a,p:b.dataset.a});SND.miss();b.classList.add('no');other.classList.add('ok');if(SP.timed){SP.pen+=5000;const p=$('spPen');p.classList.add('on');setTimeout(()=>p.classList.remove('on'),900)}}
   $('spClock').textContent=fmtT(SP.ms+SP.pen);$('spRight').textContent=SP.right+' right';
   SP.i++;setTimeout(spTurn,ok?550:1300)});
 function spFinish(){clearInterval(spTick);const ms=Math.round(SP.ms+SP.pen);
-  const prev=sprRuns.filter(x=>x.timed===SP.timed);const r={t:Date.now(),timed:SP.timed,ms,right:SP.right,miss:SP.miss};sprRuns.push(r);store('states50.sprint.v1',sprRuns);if(r.timed)setTimeout(()=>checkHigh('sprint',{score:r.right,ms:Math.max(1000,ms)}),2200);
+  const prev=sprRuns.filter(x=>x.timed===SP.timed);const r={t:Date.now(),timed:SP.timed,ms,right:SP.right,miss:SP.miss};sprRuns.push(r);store('states50.sprint.v1',sprRuns);if(r.timed&&r.right>=40)setTimeout(()=>checkHigh('sprint',{score:r.right,ms:Math.max(1000,ms)}),2200);
   const best=SP.timed?!prev.length||ms<Math.min(...prev.map(x=>x.ms)):!prev.length||r.right>Math.max(...prev.map(x=>x.right));
   $('spPlay').style.display='none';$('spEnd').classList.add('on');scrollTo(0,0);
   $('spEndT').textContent=SP.right===50?'Perfect sprint!':'Sprint done';
   $('spEndBig').textContent=SP.timed?fmtT(ms):SP.right+' / 50';
-  $('spEndNote').textContent=(SP.timed?`${SP.right} of 50 right · ${SP.miss.length} misses × 3 sec`:'No clock')+(best&&prev.length?' · New best!':'');
+  $('spEndNote').textContent=(SP.timed?`${SP.right} of 50 right · ${SP.miss.length} misses × 5 sec`:'No clock')+(best&&prev.length?' · New best!':'');
   $('spEndBox').innerHTML=SP.miss.length?`<div class="box"><p>Mixed up</p><ul>${SP.miss.map(m=>`<li>${esc(S[m.a].name)} <span class="empty">(picked ${esc(S[m.p].name)})</span></li>`).join('')}</ul></div>`:'<div class="box"><p class="perfect">Every shape right</p></div>';
   SND.fanfare(SP.right===50);if(SP.right===50)confetti(200);SP=null;sprBest()}
 $('spr').onclick=()=>{ctx();startSprint()};$('spAgain').onclick=()=>{ctx();startSprint()};
@@ -671,7 +672,7 @@ function renderTop(){for(const [mode,id] of [['map','topMap'],['sprint','topSpr'
   const rows=[];for(let i=0;i<10;i++){const x=L[i];
     if(!x){rows.push(`<li class="empty2"><span>${i+1}.</span><span>---</span><span class="s">${mode==='map'?'--':'-:--.-'}</span></li>`);continue}
     const me=mine.some(m=>m.mode===mode&&m.initials===x.initials&&m.score===x.score&&m.ms===x.ms);
-    rows.push(`<li class="${me?'me':''}"><span>${i+1}.</span><span>${esc(x.initials)}</span><span class="s">${mode==='map'?x.score:fmtT(x.ms)}</span></li>`)}
+    rows.push(`<li class="${me?'me':''}"><span>${i+1}.</span><span>${esc(x.initials)}</span><span class="s">${mode==='map'?x.score:fmtT(x.ms)+(x.score<50?` <small>${50-x.score}✗</small>`:'')}</span></li>`)}
   el.innerHTML=rows.join('')}}
 function setTab(top){$('tabMine').classList.toggle('on',!top);$('tabTop').classList.toggle('on',top);$('tabMine').setAttribute('aria-selected',String(!top));$('tabTop').setAttribute('aria-selected',String(top));
   $('paneMine').hidden=top;$('paneTop').hidden=!top;if(top){renderTop();Promise.all([fetchTop('map'),fetchTop('sprint')]).then(renderTop)}}
