@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="50 Nifty">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Press+Start+2P&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--navy:#0b2a6f;--blue:#1d4fd6;--red:#d7263d;--gold:#ffc83d;--card:light-dark(#ffffff,#13234d);--ink:light-dark(#0f1a3a,#f3f6ff);--mute:light-dark(#55607e,#aab6d8);--line:light-dark(#dfe4f2,#24386e);--un:light-dark(#dbe2f1,#2c4380);--hit:light-dark(#1d4fd6,#6aa8ff);--miss:#d7263d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -98,6 +98,28 @@ button:active{transform:translateY(2px) scale(.98)}
 .panel{background:var(--card);border-radius:22px 22px 0 0;padding:18px 12px 40px;min-height:40vh}
 h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
 :root[data-theme=dark] h2.sec{color:#fff}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) h2.sec{color:#fff}}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--line);border-radius:14px;padding:4px;margin-bottom:16px}
+.tab{background:none;color:var(--mute);font:18px "Lilita One",sans-serif;min-height:44px;border-radius:11px}
+.tab.on{background:var(--card);color:var(--blue);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.hof{background:#0a0f24;border:3px solid var(--gold);border-radius:16px;padding:14px 14px 10px;margin-bottom:16px;color:#fff;box-shadow:inset 0 0 30px rgba(29,79,214,.35)}
+.hof h3{font:16px "Press Start 2P",monospace;color:var(--gold);text-align:center;margin:0 0 6px;line-height:1.3}
+.hofsub{text-align:center;font-size:12px;opacity:.7;margin-bottom:10px}
+.hl{list-style:none;margin:0;padding:0;font:13px/1 "Press Start 2P",monospace}
+.hl li{display:grid;grid-template-columns:3.2em 4em 1fr;align-items:center;padding:8px 2px;border-bottom:1px dashed rgba(255,255,255,.15)}
+.hl li:nth-child(1){color:#ffd84d}.hl li:nth-child(2){color:#e6e9f5}.hl li:nth-child(3){color:#ffb36b}
+.hl li .s{text-align:right}.hl li.me{background:rgba(215,38,61,.35);border-radius:6px}
+.hl li.empty2{opacity:.35}
+.ini{text-align:center}.ini h3{font:18px "Press Start 2P",monospace;color:var(--red);line-height:1.4;margin:0 0 6px}
+.ini p{margin:0 0 12px;color:var(--ink)}
+.slots{display:flex;justify-content:center;gap:12px;margin:6px 0 14px}
+.slot{display:grid;gap:4px;justify-items:center}
+.slot button{min-height:40px;width:56px;padding:0;background:var(--line);color:var(--ink);font-size:18px;border-radius:10px}
+.slot b{font:34px/1.2 "Press Start 2P",monospace;color:var(--blue);background:#0a0f24;color:var(--gold);width:56px;padding:10px 0;border-radius:10px}
+.ini .err{color:var(--red);font-size:14px;min-height:18px;margin:0 0 8px}
+.board{margin-bottom:22px}.bh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:3px solid var(--red);padding-bottom:6px;margin-bottom:10px}
+.bh h3{font-size:22px;color:var(--blue)}.bsub{font-size:13px;color:var(--mute)}
+.bstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.bstats:empty{display:none}
+.bstats div{background:var(--line);border-radius:14px;padding:8px 10px;text-align:center}.bstats b{display:block;font:24px "Lilita One",sans-serif;color:var(--ink)}.bstats span{font-size:12px;color:var(--mute)}
 .runs{display:grid;gap:8px}
 .run{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden}
 .run>button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;text-align:left;background:none;padding:12px 14px;border-radius:0}
@@ -116,7 +138,6 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
     <div class="logo"><span class="t1">THE</span><h1>50 Nifty</h1><span class="t3">United States</span></div>
     <p class="sub">We call out a state. You find it.<br>Then name the capital. Go for 50 for 50.</p>
     <p class="every" id="everyH" hidden></p>
-    <div class="bests" id="bests" hidden><div><b id="bMap">0/50</b><span>Your best states</span></div><div><b id="bCap">0/50</b><span>Your best capitals</span></div><div><b id="bRuns">0</b><span>Runs played</span></div></div>
     <div class="start">
       <button id="resume" class="gl gold big" hidden>Resume run</button>
       <button id="go" class="gl gr big">Start a Map Run</button>
@@ -127,8 +148,19 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
     </div>
   </div></header>
   <div class="panel"><div class="wrap">
-    <h2 class="sec">Your record</h2>
-    <div id="runs" class="runs"></div>
+    <div class="tabs" role="tablist"><button id="tabMine" class="tab on" role="tab" aria-selected="true">My scores</button><button id="tabTop" class="tab" role="tab" aria-selected="false">Top 10</button></div>
+    <div id="paneTop" hidden>
+      <div class="hof"><h3>Map Run</h3><div class="hofsub">States + capitals, out of 100</div><ol id="topMap" class="hl"></ol></div>
+      <div class="hof"><h3>Shape Sprint</h3><div class="hofsub">Fastest timed sprints</div><ol id="topSpr" class="hl"></ol></div>
+    </div>
+    <div id="paneMine">
+    <div class="board"><div class="bh"><h3>Map Run</h3><span class="bsub" id="mapSub">Find the state, then the capital</span></div>
+      <div class="bstats" id="mapStats"></div>
+      <div id="runs" class="runs"></div></div>
+    <div class="board"><div class="bh"><h3>Shape Sprint</h3><span class="bsub">Pick the right shape</span></div>
+      <div class="bstats" id="sprStats"></div>
+      <div id="sprList" class="runs"></div></div>
+    </div>
   </div></div>
 </section>
 
@@ -278,6 +310,7 @@ h2.sec{font-size:26px;margin:0 0 12px;color:var(--navy)}
   </div>
 </section>
 <canvas id="fx"></canvas>
+<div class="modal" id="inim"><div class="ini" id="inic"></div></div>
 <div class="modal" id="howm"><div class="how" id="howc"></div></div>
 <div class="modal" id="modal"><div><p style="margin-top:0">Quit this run? It won't be saved to your record.</p><div class="opts"><button id="mNo" class="gl gw">Keep playing</button><button id="mYes" class="gl gr">Quit</button></div></div></div>
 
@@ -391,13 +424,21 @@ function missList(r){
   const c=r.missCap.map(x=>`<li>${esc(S[x.a].name)}: it's ${esc(S[x.a].cap)} <span class="empty">(picked ${esc(x.p)})</span></li>`).join('');
   return (m?`<p>States missed</p><ul>${m}</ul>`:'<p class="perfect">All 50 states</p>')+(c?`<p>Missed capitals</p><ul>${c}</ul>`:(r.missMap.length<50?'<p class="perfect">Every capital right</p>':''));
 }
+function sprBoard(){
+  const t=sprRuns.filter(x=>x.timed),u=sprRuns.filter(x=>!x.timed);
+  $('sprStats').innerHTML=sprRuns.length?`<div><b>${t.length?fmtT(Math.min(...t.map(x=>x.ms))):'–'}</b><span>Best time</span></div><div><b>${sprRuns.length?Math.max(...sprRuns.map(x=>x.right)):0}/50</b><span>Best score</span></div><div><b>${sprRuns.length}</b><span>Sprints</span></div>`:'';
+  const bt=t.length?Math.min(...t.map(x=>x.ms)):null;
+  $('sprList').innerHTML=sprRuns.length?sprRuns.map((r,i)=>({r,i})).reverse().map(({r})=>`<div class="run"><button><span>${fmtDate(r.t)}${r.timed&&r.ms===bt?' · <b class="perfect">Best</b>':''}<small>${r.timed?'Timed · '+r.miss.length+' misses':'No clock'}${r.right===50?' · Perfect':''}</small></span><span class="sc">${r.timed?fmtT(r.ms):'–'}<span>time</span></span><span class="sc ${r.right===50?'perfect':''}">${r.right}<span>right</span></span></button><div class="det">${r.miss.length?`<p>Mixed up</p><ul>${r.miss.map(m=>`<li>${esc(S[m.a].name)} <span class="empty">(picked ${esc(S[m.p].name)})</span></li>`).join('')}</ul>`:'<p class="perfect">Every shape right</p>'}</div></div>`).join(''):'<p class="empty">No sprints yet. Your times and mix-ups show up here.</p>';
+}
+$('sprList').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.parentElement.classList.toggle('open')});
 function home(){
   for(const s of ['game','end','sprint'])$(s).classList.remove('on');$('home').style.display='block';scrollTo(0,0);
   const bm=Math.max(0,...runs.map(r=>r.map)),bc=Math.max(0,...runs.map(r=>r.cap));
-  $('bMap').textContent=bm+'/50';$('bCap').textContent=bc+'/50';$('bRuns').textContent=runs.length;$('bests').hidden=!runs.length;
+  $('mapStats').innerHTML=runs.length?`<div><b>${bm}/50</b><span>Best states</span></div><div><b>${bc}/50</b><span>Best capitals</span></div><div><b>${runs.length}</b><span>Runs</span></div>`:'';
+  sprBoard();
   const cur=load('states50.cur',null);$('resume').hidden=!cur;if(cur)$('resume').textContent=`Resume run (${cur.i} of 50 done)`;
   const best=runs.reduce((b,r,i)=>b<0||r.map+r.cap>runs[b].map+runs[b].cap?i:b,-1);
-  $('runs').innerHTML=runs.length?runs.map((r,i)=>({r,i})).reverse().map(({r,i})=>`<div class="run"><button data-i="${i}"><span>${fmtDate(r.t)}${i===best?' · <b class="perfect">Best</b>':''}<small>${fmtTime(r.sec)}${r.map===50?' · All 50 states':''}</small></span><span class="sc ${r.map===50?'perfect':''}">${r.map}<span>states</span></span><span class="sc ${r.cap===50?'perfect':''}">${r.cap}<span>capitals</span></span></button><div class="det">${missList(r)}</div></div>`).join(''):'<p class="empty">No runs yet. Your first one shows up here with the date and every state you missed.</p>';
+  $('runs').innerHTML=runs.length?runs.map((r,i)=>({r,i})).reverse().map(({r,i})=>`<div class="run"><button data-i="${i}"><span>${fmtDate(r.t)}${i===best?' · <b class="perfect">Best</b>':''}<small>${fmtTime(r.sec)}${r.map===50?' · All 50 states':''}</small></span><span class="sc ${r.map===50?'perfect':''}">${r.map}<span>states</span></span><span class="sc ${r.cap===50?'perfect':''}">${r.cap}<span>capitals</span></span></button><div class="det">${missList(r)}</div></div>`).join(''):'<p class="empty">No Map Runs yet. Each one shows up here with the date and every state you missed.</p>';
 }
 $('runs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.parentElement.classList.toggle('open')});
 
@@ -507,7 +548,7 @@ function finish(){
   const missCap=G.missCap.filter(x=>x.p!=='(map missed)');
   const r={t:Date.now(),map:G.map,cap:G.cap,sec:G.sec,missMap:G.missMap,missCap};
   const prevBest=Math.max(0,...runs.map(x=>x.map)),prevCap=Math.max(0,...runs.map(x=>x.cap));
-  runs.push(r);store('states50.runs.v1',runs);logEvent('finish',r);$('cmp').hidden=true;setTimeout(()=>showCompare(r),800);store('states50.cur',null);
+  runs.push(r);store('states50.runs.v1',runs);logEvent('finish',r);$('cmp').hidden=true;setTimeout(()=>checkHigh('map',{score:r.map+r.cap,ms:Math.max(1000,r.sec*1000),states:r.map,capitals:r.cap}),2600);setTimeout(()=>showCompare(r),800);store('states50.cur',null);
   $('game').classList.remove('on');$('end').classList.add('on');scrollTo(0,0);
   $('eMap').textContent=r.map;$('eCap').textContent=r.cap;
   const perfect=r.map===50;
@@ -607,7 +648,7 @@ $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
   $('spClock').textContent=fmtT(SP.ms+SP.pen);$('spRight').textContent=SP.right+' right';
   SP.i++;setTimeout(spTurn,ok?550:1300)});
 function spFinish(){clearInterval(spTick);const ms=Math.round(SP.ms+SP.pen);
-  const prev=sprRuns.filter(x=>x.timed===SP.timed);const r={t:Date.now(),timed:SP.timed,ms,right:SP.right,miss:SP.miss};sprRuns.push(r);store('states50.sprint.v1',sprRuns);
+  const prev=sprRuns.filter(x=>x.timed===SP.timed);const r={t:Date.now(),timed:SP.timed,ms,right:SP.right,miss:SP.miss};sprRuns.push(r);store('states50.sprint.v1',sprRuns);if(r.timed)setTimeout(()=>checkHigh('sprint',{score:r.right,ms:Math.max(1000,ms)}),2200);
   const best=SP.timed?!prev.length||ms<Math.min(...prev.map(x=>x.ms)):!prev.length||r.right>Math.max(...prev.map(x=>x.right));
   $('spPlay').style.display='none';$('spEnd').classList.add('on');scrollTo(0,0);
   $('spEndT').textContent=SP.right===50?'Perfect sprint!':'Sprint done';
@@ -618,6 +659,37 @@ function spFinish(){clearInterval(spTick);const ms=Math.round(SP.ms+SP.pen);
 $('spr').onclick=()=>{ctx();startSprint()};$('spAgain').onclick=()=>{ctx();startSprint()};
 $('spHome').onclick=()=>{$('sprint').classList.remove('on');home()};
 $('spQuit').onclick=()=>{clearInterval(spTick);SP=null;$('sprint').classList.remove('on');home()};
+
+// ---- arcade Top 10 ----
+const BAD=new Set('ASS FUK FUC FCK SEX DIK DIC COK CUM TIT FAG NIG KKK JEW GAY POO PEE WTF STD XXX SHT KYS HOE JIZ VAG PUS ANL NUT DMN GOD BCH FKU FUQ NGR NGA'.split(' '));
+let TOP={map:null,sprint:null},mine=load('states50.mine',[]);
+const better=(mode,a,b)=>mode==='map'?(a.score!==b.score?a.score>b.score:a.ms<b.ms):(a.ms!==b.ms?a.ms<b.ms:a.score>b.score);
+function fetchTop(mode){return fetch(SB+'/rest/v1/rpc/nifty_top',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({p_mode:mode})}).then(r=>r.ok?r.json():null).then(j=>{if(j)TOP[mode]=j;return j}).catch(()=>null)}
+function rankOf(mode,e,list){let r=1;for(const x of list)if(!better(mode,e,x))r++;return r}
+function renderTop(){for(const [mode,id] of [['map','topMap'],['sprint','topSpr']]){const L=TOP[mode];const el=$(id);
+  if(!L){el.innerHTML='<li class="empty2"><span>--</span><span>---</span><span class="s">offline</span></li>';continue}
+  const rows=[];for(let i=0;i<10;i++){const x=L[i];
+    if(!x){rows.push(`<li class="empty2"><span>${i+1}.</span><span>---</span><span class="s">${mode==='map'?'--':'-:--.-'}</span></li>`);continue}
+    const me=mine.some(m=>m.mode===mode&&m.initials===x.initials&&m.score===x.score&&m.ms===x.ms);
+    rows.push(`<li class="${me?'me':''}"><span>${i+1}.</span><span>${esc(x.initials)}</span><span class="s">${mode==='map'?x.score:fmtT(x.ms)}</span></li>`)}
+  el.innerHTML=rows.join('')}}
+function setTab(top){$('tabMine').classList.toggle('on',!top);$('tabTop').classList.toggle('on',top);$('tabMine').setAttribute('aria-selected',String(!top));$('tabTop').setAttribute('aria-selected',String(top));
+  $('paneMine').hidden=top;$('paneTop').hidden=!top;if(top){renderTop();Promise.all([fetchTop('map'),fetchTop('sprint')]).then(renderTop)}}
+$('tabMine').onclick=()=>setTab(false);$('tabTop').onclick=()=>setTab(true);
+function checkHigh(mode,e){if(DEMO)return;fetchTop(mode).then(L=>{if(!L)return;if(L.length>=10&&!better(mode,e,L[9]))return;askInitials(mode,e,rankOf(mode,e,L))})}
+function askInitials(mode,e,rank){let ini=(load('states50.ini','AAA')+'AAA').slice(0,3).split('');
+  const draw=()=>{$('inic').innerHTML=`<h3>NEW HIGH SCORE</h3><p>You're <b>#${rank}</b> on the ${mode==='map'?'Map Run':'Shape Sprint'} Top 10. Enter your initials.</p>
+    <div class="slots">${ini.map((c,i)=>`<div class="slot"><button data-i="${i}" data-d="1" aria-label="Next letter">▲</button><b>${c}</b><button data-i="${i}" data-d="-1" aria-label="Previous letter">▼</button></div>`).join('')}</div>
+    <p class="err" id="iniErr"></p><div class="opts"><button class="gl gw" id="iniNo">No thanks</button><button class="gl gr" id="iniOk">Save</button></div>`;
+    $('inic').querySelectorAll('.slot button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;ini[i]=String.fromCharCode((ini[i].charCodeAt(0)-65+ +b.dataset.d+26)%26+65);tone(520+i*80,0,.06,'square',.06);draw()});
+    $('iniNo').onclick=()=>$('inim').classList.remove('on');
+    $('iniOk').onclick=()=>{const v=ini.join('');if(BAD.has(v)){$('iniErr').textContent='Pick different initials.';return}
+      const row={mode,initials:v,score:e.score,ms:e.ms,device:DEV};if(mode==='map'){row.states=e.states;row.capitals=e.capitals}
+      $('iniOk').disabled=true;
+      fetch(SB+'/rest/v1/nifty_scores',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)}).then(r=>{
+        if(!r.ok)throw 0;store('states50.ini',v);mine.push({mode,initials:v,score:e.score,ms:e.ms});store('states50.mine',mine);$('inim').classList.remove('on');SND.streak();confetti(80)})
+      .catch(()=>{$('iniErr').textContent="Couldn't save. Check your connection.";$('iniOk').disabled=false})}};
+  draw();$('inim').classList.add('on')}
 
 setMute(muted);home();
 $('go').disabled=true;$('go').textContent='Loading map…';
